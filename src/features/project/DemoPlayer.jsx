@@ -11,7 +11,7 @@ export function DemoPlayer({ project }) {
   const [playing, setPlaying] = useState(false)
 
   return (
-    <BrowserFrame url={`${project.id}.uha.fr`} className="drop-shadow-2xl">
+    <BrowserFrame url={project.frameUrl ?? `${project.id}.uha.fr`} className="drop-shadow-2xl">
       <div className="relative bg-background">
         {playing ? (
           <video

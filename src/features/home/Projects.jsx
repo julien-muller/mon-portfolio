@@ -33,7 +33,7 @@ function ProjectCard({ project, index }) {
               style={{ background: `radial-gradient(circle, ${project.accent}55, transparent 70%)` }}
             />
             <BrowserFrame
-              url={`${project.id}.uha.fr`}
+              url={project.frameUrl ?? `${project.id}.uha.fr`}
               className="transition-transform duration-500 ease-out group-hover:scale-[1.025] group-hover:-rotate-[0.6deg]"
             >
               <img src={project.cover} alt={`Interface ${project.title}`} loading="lazy" decoding="async" className="block w-full" />
