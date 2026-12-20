@@ -185,7 +185,7 @@ export const PROJECTS = [
     gallery: [
       { src: img('zoby-zombs', 'joueur.jpg'), title: 'Le survivant', caption: 'Vue à la troisième personne par-dessus l\'épaule, avec recul d\'arme et réticule dynamique.' },
       { src: img('zoby-zombs', 'approche.jpg'), title: 'La horde approche', caption: 'Les zombies convergent vers les joueurs en suivant le navmesh de la ville.' },
-      { src: img('zoby-zombs', 'horde.jpg'), title: 'Corps à corps', caption: 'Plusieurs types de zombies : classiques, traînards, agressifs, coureurs et brutes.' },
+      { src: img('zoby-zombs', 'horde.jpg'), title: 'Face à face', caption: 'Plusieurs types de zombies : classiques, traînards, agressifs, coureurs et brutes.' },
       { src: img('zoby-zombs', 'vue-haut.jpg'), title: 'Vue aérienne', caption: 'Une ville nocturne baignée de brouillard où chaque lampadaire est une planque.' },
       { src: img('zoby-zombs', 'titre.jpg'), title: 'Ambiance', caption: 'Direction artistique low-poly sombre, rehaussée par un éclairage volumétrique.' },
     ],
