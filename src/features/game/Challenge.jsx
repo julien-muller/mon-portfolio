@@ -8,7 +8,7 @@ function Teammate({ name, initials, url, work }) {
   return (
     <div className="border-t border-border pt-6">
       <a href={url} target="_blank" rel="noreferrer" data-cursor="Profil GitHub" className="group flex items-center gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-(--game) font-display font-bold text-white">{initials}</span>
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-foreground font-display font-bold text-background">{initials}</span>
         <span className="font-display text-2xl leading-tight font-semibold">{name}</span>
         <ArrowUpRight className="ml-auto size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </a>

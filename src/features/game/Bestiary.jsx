@@ -46,7 +46,7 @@ export function Bestiary({ zombies }) {
               onClick={() => setActive(i)}
               className={cn(
                 'rounded-full border px-5 py-2.5 text-sm font-medium transition-colors',
-                i === active ? 'border-(--game) bg-(--game) text-white' : 'border-border text-muted-foreground hover:text-foreground',
+                i === active ? 'border-foreground bg-foreground text-background' : 'border-border text-muted-foreground hover:text-foreground',
               )}
             >
               {z.name}
@@ -55,7 +55,7 @@ export function Bestiary({ zombies }) {
         </div>
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black ring-1 ring-white/10">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black ring-1 ring-border">
             <AnimatePresence initial={false}>
               <motion.div key={zombie.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} className="absolute inset-0">
                 <LoopVideo src={`${base}.mp4`} poster={`${base}.jpg`} label={`${zombie.name} en marche`} className="h-full" />
@@ -64,7 +64,7 @@ export function Bestiary({ zombies }) {
           </div>
           <div>
             <h3 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{zombie.name}</h3>
-            <p className="mt-2 text-sm font-medium text-(--game) brightness-150">Dès la manche {zombie.from}</p>
+            <p className="mt-2 text-sm font-medium text-(--game)">Dès la manche {zombie.from}</p>
             <p className="mt-4 min-h-14 text-lg leading-relaxed text-muted-foreground">{zombie.note}</p>
             <dl className="mt-8 space-y-5">
               {STATS.map(({ key, ...stat }) => (

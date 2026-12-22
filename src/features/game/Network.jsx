@@ -30,13 +30,13 @@ function ServerDiagram({ accent }) {
         ))}
       </ul>
       <div className="z-10 flex flex-col items-center gap-3 text-sm font-medium">
-        <span ref={server} className="flex size-24 items-center justify-center rounded-2xl bg-(--game) text-white">
+        <span ref={server} className="flex size-24 items-center justify-center rounded-2xl bg-foreground text-background">
           <Server className="size-9" aria-hidden />
         </span>
         Serveur
       </div>
       {refs.map((ref, i) => (
-        <AnimatedBeam key={PLAYERS[i]} containerRef={container} fromRef={ref} toRef={server} curvature={(1.5 - i) * 28} duration={3.5} delay={i * 0.5} reverse={i % 2 === 1} gradientStartColor={accent} gradientStopColor="#ffb38a" pathColor="white" />
+        <AnimatedBeam key={PLAYERS[i]} containerRef={container} fromRef={ref} toRef={server} curvature={(1.5 - i) * 28} duration={3.5} delay={i * 0.5} reverse={i % 2 === 1} gradientStartColor={accent} gradientStopColor={accent} pathColor="var(--foreground)" />
       ))}
     </div>
   )

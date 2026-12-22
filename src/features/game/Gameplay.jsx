@@ -31,7 +31,7 @@ export function Gameplay({ steps, controls }) {
           {steps.map((step, i) => (
             <div key={step.title} className="grid items-center gap-8 lg:grid-cols-[1.9fr_1fr] lg:gap-14">
               <BlurFade inView offset={24} className={cn(i % 2 === 1 && 'lg:order-2')}>
-                <LoopVideo src={step.video} poster={step.poster} label={step.title} className="aspect-video rounded-2xl ring-1 ring-white/10" />
+                <LoopVideo src={step.video} poster={step.poster} label={step.title} className="aspect-video rounded-2xl ring-1 ring-border" />
               </BlurFade>
               <BlurFade inView delay={0.1}>
                 <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{step.title}</h3>

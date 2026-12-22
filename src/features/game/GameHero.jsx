@@ -13,9 +13,9 @@ function TrailerDialog({ game }) {
     <Dialog>
       <DialogTrigger
         data-cursor="Avec le son"
-        className="inline-flex items-center gap-3 rounded-full bg-(--game) py-2 pr-6 pl-2 font-medium text-white transition-transform duration-300 hover:scale-[1.03] focus-visible:ring-3 focus-visible:ring-white/60 focus-visible:outline-none"
+        className="inline-flex items-center gap-3 rounded-full bg-foreground py-2 pr-6 pl-2 font-medium text-background transition-transform duration-300 hover:scale-[1.03] focus-visible:ring-3 focus-visible:ring-white/60 focus-visible:outline-none"
       >
-        <span className="flex size-10 items-center justify-center rounded-full bg-black/25">
+        <span className="flex size-10 items-center justify-center rounded-full bg-(--game) text-white">
           <Play className="size-4 translate-x-px fill-current" />
         </span>
         Voir la bande-annonce
@@ -34,7 +34,7 @@ export function GameHero({ game }) {
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
 
   return (
-    <header ref={ref} className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-32 pb-14 sm:pb-20">
+    <header ref={ref} className="dark relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-background text-foreground pt-32 pb-14 sm:pb-20">
       <motion.div style={{ y }} className="absolute inset-0 -z-10">
         <LoopVideo src={game.media.teaser} poster={game.cover} label={`Extraits de ${game.title}`} className="h-full" />
       </motion.div>

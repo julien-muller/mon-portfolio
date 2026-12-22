@@ -13,7 +13,7 @@ export function City({ places }) {
             {places.map(({ src, title, note }) => (
               <CarouselItem key={src} className="basis-[88%] sm:basis-3/4">
                 <figure data-cursor="Glisser">
-                  <img src={src} alt={title} loading="lazy" decoding="async" draggable={false} className="block aspect-video w-full rounded-2xl object-cover ring-1 ring-white/10" />
+                  <img src={src} alt={title} loading="lazy" decoding="async" draggable={false} className="block aspect-video w-full rounded-2xl object-cover ring-1 ring-border" />
                   <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-3 font-display text-xl font-semibold">
                     {title}
                     {note && <span className="font-sans text-base font-normal text-muted-foreground">{note}</span>}
