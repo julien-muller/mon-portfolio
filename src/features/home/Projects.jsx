@@ -10,6 +10,23 @@ import { OtherProjects } from './OtherProjects'
 import { PROJECTS } from '@/data/projects'
 import { cn } from '@/lib/utils'
 
+const COVER_MOTION = 'transition-transform duration-500 ease-out group-hover:scale-[1.025] group-hover:-rotate-[0.6deg]'
+
+/** Capture dans une fenêtre de navigateur, ou image seule pour un jeu. */
+function ProjectCover({ project }) {
+  const image = (
+    <img src={project.cover} alt={`Aperçu de ${project.title}`} loading="lazy" decoding="async" className="block w-full" />
+  )
+  if (project.layout === 'game') {
+    return <div className={cn('overflow-hidden rounded-xl shadow-xl ring-1 ring-foreground/10', COVER_MOTION)}>{image}</div>
+  }
+  return (
+    <BrowserFrame url={`${project.id}.uha.fr`} className={COVER_MOTION}>
+      {image}
+    </BrowserFrame>
+  )
+}
+
 function ProjectCard({ project, index }) {
   const flip = index % 2 === 1
   return (
@@ -32,12 +49,7 @@ function ProjectCard({ project, index }) {
               className="absolute -inset-4 -z-10 rounded-[2rem] opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
               style={{ background: `radial-gradient(circle, ${project.accent}55, transparent 70%)` }}
             />
-            <BrowserFrame
-              url={project.frameUrl ?? `${project.id}.uha.fr`}
-              className="transition-transform duration-500 ease-out group-hover:scale-[1.025] group-hover:-rotate-[0.6deg]"
-            >
-              <img src={project.cover} alt={`Interface ${project.title}`} loading="lazy" decoding="async" className="block w-full" />
-            </BrowserFrame>
+            <ProjectCover project={project} />
           </div>
 
           <div className="flex flex-col gap-5">
@@ -73,7 +85,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Projets"
           title="Des projets concrets, de l'idée à la mise en production."
-          description="Une sélection de réalisations menées en alternance et en équipe à l'Université de Haute-Alsace."
+          description="Une sélection de réalisations menées en alternance et en équipe à l'Université de Haute-Alsace, et un défi personnel entre amis."
         />
         <div className="space-y-8">
           {PROJECTS.map((project, index) => (

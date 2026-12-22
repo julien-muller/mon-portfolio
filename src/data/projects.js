@@ -1,3 +1,5 @@
+import { ZOBY_ZOMBS } from './zoby-zombs'
+
 const img = (project, file) => `/projects/${project}/${file}`
 
 export const PROJECTS = [
@@ -140,74 +142,7 @@ export const PROJECTS = [
     },
     next: 'zoby-zombs',
   },
-  {
-    id: 'zoby-zombs',
-    title: "ZOBY ZOMB'S",
-    tagline: 'Jeu de survie coopératif en ligne',
-    summary:
-      "Jeu de zombies coopératif jusqu'à 4 joueurs, développé sous Godot : manches de vagues, serveur autoritaire et plusieurs parties hébergées en parallèle via Docker, en LAN comme en ligne.",
-    accent: '#ff3b1f',
-    frameUrl: 'zobyzombs.exe',
-    cover: img('zoby-zombs', 'cover.jpg'),
-    video: img('zoby-zombs', 'demo.webm'),
-    stack: ['Godot 4', 'GDScript', 'Multijoueur', 'UDP', 'Docker'],
-    context: {
-      role: 'Game developer',
-      company: 'Projet personnel — en équipe',
-      period: 'Nov. — Déc. 2026',
-      team: 'Projet en équipe',
-    },
-    presentation: {
-      description:
-        "ZOBY ZOMB'S est un jeu de survie à la troisième personne : jusqu'à quatre joueurs défendent une ville plongée dans la nuit contre des vagues de zombies de plus en plus nombreuses et coriaces. Le serveur décide de tout — tirs, dégâts, apparitions — et les joueurs n'envoient que leurs intentions, ce qui garde le jeu fiable en LAN comme en ligne.",
-      image: img('zoby-zombs', 'joueur.jpg'),
-      highlights: [
-        'Coopération jusqu\'à 4 joueurs, solo possible',
-        'Serveur autoritaire : le serveur valide chaque action',
-        'Manches progressives avec zombies de types variés',
-        'Ambiance nocturne : brouillard volumétrique, lampadaires, lune de sang',
-        'Salon, lobby et navigateur de serveurs intégrés',
-      ],
-    },
-    problem: {
-      title: 'Le défi technique',
-      description:
-        "Faire jouer plusieurs personnes ensemble sans triche ni désynchronisation, et pouvoir héberger plusieurs parties sur un seul serveur peu coûteux. Chaque salon est un processus Godot indépendant : une partie qui plante n'affecte pas les autres, et un salon terminé redémarre à neuf tout seul.",
-      image: img('zoby-zombs', 'approche.jpg'),
-      needs: [
-        'Un serveur qui fait autorité sur la vie, les tirs et les apparitions',
-        'Synchronisation fluide des positions et des animations',
-        'Équilibrage des vagues : nombre, vitesse et résistance des zombies',
-        'IA de poursuite sur navmesh, avec obstacles et escaliers',
-        'Déploiement simple : un `docker compose up` suffit',
-      ],
-    },
-    gallery: [
-      { src: img('zoby-zombs', 'joueur.jpg'), title: 'Le survivant', caption: 'Vue à la troisième personne par-dessus l\'épaule, avec recul d\'arme et réticule dynamique.' },
-      { src: img('zoby-zombs', 'approche.jpg'), title: 'La horde approche', caption: 'Les zombies convergent vers les joueurs en suivant le navmesh de la ville.' },
-      { src: img('zoby-zombs', 'horde.jpg'), title: 'Face à face', caption: 'Plusieurs types de zombies : classiques, traînards, agressifs, coureurs et brutes.' },
-      { src: img('zoby-zombs', 'vue-haut.jpg'), title: 'Vue aérienne', caption: 'Une ville nocturne baignée de brouillard où chaque lampadaire est une planque.' },
-      { src: img('zoby-zombs', 'titre.jpg'), title: 'Ambiance', caption: 'Direction artistique low-poly sombre, rehaussée par un éclairage volumétrique.' },
-    ],
-    results: {
-      title: 'Fonctionnalités & architecture',
-      stats: [
-        { label: 'Joueurs', value: '1 à 4' },
-        { label: 'Types de zombies', value: '5' },
-        { label: 'Parties en parallèle', value: 'Jusqu\'à 10' },
-        { label: 'Réseau', value: 'UDP · LAN & en ligne' },
-      ],
-      features: [
-        'Réseau autoritaire serveur avec RPC validés côté serveur',
-        'Gestionnaire de vagues configurable (pool, vitesse, vie, manches spéciales)',
-        'Mort, réapparition à la fin de la manche et fin de partie coopérative',
-        'Découverte automatique des parties en LAN',
-        'Serveur dédié sans écran, empaqueté dans Docker',
-        'Outils internes pour générer zombies, réticules et profils de recul',
-      ],
-    },
-    next: 'goelan',
-  },
+  ZOBY_ZOMBS,
 ]
 
 export const getProject = (id) => PROJECTS.find((p) => p.id === id)

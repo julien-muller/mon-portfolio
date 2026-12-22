@@ -7,11 +7,14 @@ import { ProjectIntro } from '@/features/project/ProjectIntro'
 import { ProjectGallery } from '@/features/project/ProjectGallery'
 import { ProjectResults } from '@/features/project/ProjectResults'
 import { NextProject } from '@/features/project/NextProject'
+import { GamePage } from '@/features/game/GamePage'
 
 export default function ProjectPage() {
   const { id } = useParams()
   const project = getProject(id)
   if (!project) return <Navigate to="/" replace />
+
+  if (project.layout === 'game') return <GamePage game={project} next={getProject(project.next)} />
 
   const { presentation, problem } = project
   return (

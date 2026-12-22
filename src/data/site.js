@@ -3,7 +3,7 @@ export const SITE = {
   role: 'Développeur Full-Stack',
   location: 'Mulhouse, France',
   email: 'mullerjulien995@gmail.com',
-  github: 'https://github.com/',
+  github: 'https://github.com/julien-muller',
   linkedin: 'https://www.linkedin.com/',
   cv: '/cv.pdf',
 }
