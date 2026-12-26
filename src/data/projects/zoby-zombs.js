@@ -6,16 +6,15 @@ const asset = (file) => `/projects/zoby-zombs/${file}`
 
 export const ZOBY_ZOMBS = {
   id: 'zoby-zombs',
-  layout: 'game',
+  coverPlain: true,
   title: "ZOBY ZOMB'S",
   tagline: 'Survis à la nuit. De 1 à 4 joueurs.',
   summary:
     "Un défi entre deux amis : créer un jeu de zombies coopératif complet sous Godot. Une ville ouverte de nuit, des manches de plus en plus dures et un serveur maison pour jouer à quatre en ligne.",
-  accent: '#e5322d',
   cover: asset('cover.jpg'),
   stack: ['Godot 4', 'GDScript', 'Multijoueur', 'Docker'],
   context: { period: 'Nov. — Déc. 2026' },
-  next: 'goelan',
+  next: 'kidslab',
 
   media: { teaser: asset('teaser.mp4'), trailer: asset('trailer.mp4') },
 

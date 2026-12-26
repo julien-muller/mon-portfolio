@@ -41,16 +41,50 @@ body {
   }
 }
 
-/* Curseur custom : natif masqué partout, sauf le caret des champs de saisie */
+/* Curseur Pointer (Magic UI) : le curseur natif est masqué, sauf dans les champs de saisie et le lecteur PDF */
 @media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor:not(.cursor-native),
-  html.has-custom-cursor:not(.cursor-native) * {
+  html.has-pointer,
+  html.has-pointer *:not(input, textarea, object) {
     cursor: none !important;
   }
-  html.cursor-native input,
-  html.cursor-native textarea {
-    cursor: text;
+  html.has-pointer:has(input:hover, textarea:hover, object:hover) .site-pointer {
+    opacity: 0;
   }
+}
+
+/* Une couleur par projet : `data-project` sur <html> (page projet) ou sur un bloc (carte, lien) */
+[data-project='goelan'] { --primary: oklch(0.5 0.2 262); --primary-foreground: oklch(0.99 0 0); }
+[data-project='goelan-metrics'] { --primary: oklch(0.53 0.12 162); --primary-foreground: oklch(0.99 0 0); }
+[data-project='kidslab'] { --primary: oklch(0.58 0.13 68); --primary-foreground: oklch(0.99 0 0); }
+[data-project='zoby-zombs'] { --primary: oklch(0.56 0.22 27); --primary-foreground: oklch(0.99 0 0); }
+[data-project='nuit-info'] { --primary: oklch(0.52 0.23 293); --primary-foreground: oklch(0.99 0 0); }
+.dark[data-project='goelan'], .dark [data-project='goelan'] { --primary: oklch(0.74 0.13 255); --primary-foreground: oklch(0.18 0.04 262); }
+.dark[data-project='goelan-metrics'], .dark [data-project='goelan-metrics'] { --primary: oklch(0.79 0.16 162); --primary-foreground: oklch(0.18 0.04 162); }
+.dark[data-project='kidslab'], .dark [data-project='kidslab'] { --primary: oklch(0.85 0.16 86); --primary-foreground: oklch(0.2 0.04 86); }
+.dark[data-project='zoby-zombs'], .dark [data-project='zoby-zombs'] { --primary: oklch(0.65 0.22 27); --primary-foreground: oklch(0.99 0 0); }
+.dark[data-project='nuit-info'], .dark [data-project='nuit-info'] { --primary: oklch(0.75 0.16 300); --primary-foreground: oklch(0.18 0.05 293); }
+[data-project] {
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --ring: color-mix(in oklch, var(--primary) 50%, transparent);
+  --project-tint: color-mix(in oklab, var(--primary) 10%, var(--background));
+}
+
+/* Changement de page : la nouvelle page se dévoile par le bas, l'ancienne recule */
+@keyframes page-out {
+  to { transform: translateY(-14%); opacity: 0.35; }
+}
+@keyframes page-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+::view-transition-old(root) { animation: page-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) both; }
+::view-transition-new(root) { animation: page-in 0.75s cubic-bezier(0.76, 0, 0.24, 1) both; }
+::view-transition-old(root),
+::view-transition-new(root) { mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
 }
 
 /* Blobs du fond : transform only, GPU-friendly */

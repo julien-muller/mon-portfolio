@@ -12,7 +12,7 @@ function PublishedReport({ report }) {
   return (
     <MagicCard className="h-full rounded-3xl" gradientSize={360} gradientFrom="#2563eb" gradientTo="#ff5a1f" gradientColor="rgba(255,90,31,0.07)">
       <article className="grid h-full gap-6 p-6 sm:grid-cols-[auto_1fr] sm:p-8">
-        <Link to={`/rapports/${report.id}`} data-cursor="Lire" className="group mx-auto block w-40 sm:w-44">
+        <Link viewTransition to={`/rapports/${report.id}`} className="group mx-auto block w-40 sm:w-44">
           <ReportCover report={report} className="w-full sm:w-full" />
         </Link>
         <div className="flex flex-col">
@@ -24,7 +24,7 @@ function PublishedReport({ report }) {
           <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted-foreground">{report.summary}</p>
           <div className="mt-auto flex flex-wrap gap-2 pt-6">
             <Link
-              to={`/rapports/${report.id}`}
+              viewTransition to={`/rapports/${report.id}`}
               className="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               <FileText className="size-4" /> Lire le rapport
@@ -73,7 +73,7 @@ function UpcomingReport({ report }) {
 export function Reports() {
   return (
     <section id="reports" className="w-full py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-7xl px-6">
         <SectionHeading
           eyebrow="Rapports d’alternance"
           title="Mes années d’alternance, documentées."
@@ -89,7 +89,7 @@ export function Reports() {
         {LATEST_REPORT && (
           <BlurFade inView delay={0.2}>
             <Link
-              to={`/rapports/${LATEST_REPORT.id}`}
+              viewTransition to={`/rapports/${LATEST_REPORT.id}`}
               className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               Voir le dernier rapport en plein écran <ArrowUpRight className="size-4" />

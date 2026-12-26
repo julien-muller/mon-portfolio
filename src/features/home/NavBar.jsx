@@ -46,7 +46,7 @@ export function Navbar() {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6 sm:pt-6"
     >
-      <div className="flex w-full max-w-6xl items-center justify-between rounded-full border border-border/80 bg-background/70 px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-6">
+      <div className="flex w-full max-w-7xl items-center justify-between rounded-full border border-border/80 bg-background/70 px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-6">
         {/* Logo */}
         <a href="#home" className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground text-sm font-semibold tracking-tight text-foreground">

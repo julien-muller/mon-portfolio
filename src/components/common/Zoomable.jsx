@@ -8,7 +8,6 @@ export function Zoomable({ src, alt, children }) {
     <Dialog>
       <DialogTrigger
         render={<button type="button" />}
-        data-cursor="Agrandir"
         aria-label={`Agrandir : ${alt}`}
         className="group relative block w-full cursor-zoom-in text-left"
       >

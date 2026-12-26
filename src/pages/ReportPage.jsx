@@ -15,10 +15,9 @@ export default function ReportPage() {
 
   return (
     <article className="pt-32 pb-24 sm:pt-40">
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-7xl px-6">
         <Link
           to={REPORTS_SECTION}
-          data-cursor="Retour"
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-4" /> Tous les rapports

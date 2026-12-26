@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
 
@@ -10,11 +10,20 @@ import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { AnimatedShinyText } from '@/components/ui/animated-shiny-text'
 import { Button } from '@/components/ui/button'
 import { SITE } from '@/data/site'
+import { INTRO_DURATION, introPending } from '@/lib/intro'
 
 const NAME_SIZE = 'block text-[15vw] sm:text-[11vw] lg:text-[8.5vw] font-bold tracking-tight'
 
+/** Chaque lettre monte depuis la ligne de base, comme derrière un cache. */
+const LETTER = {
+  hidden: { y: '110%', rotate: 12 },
+  show: { y: '0%', rotate: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
+}
+
 export function Hero() {
   const ref = useRef(null)
+  // tout part quand le rideau d'intro se lève ; sans intro, tout de suite
+  const [start] = useState(() => (introPending() ? INTRO_DURATION + 0.25 : 0.1))
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   // le contenu monte et s'efface légèrement pendant que le hero sort — transform/opacity only
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
@@ -32,16 +41,16 @@ export function Hero() {
         }}
       />
 
-      <motion.div style={{ y, opacity }} className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 pt-24 text-center">
+      <motion.div style={{ y, opacity }} className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-6 pt-24 text-center">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          transition={{ duration: 0.5, delay: start }}
           className="mb-6"
         >
           <Link
             to="/projets/goelan"
-            data-cursor="Voir Goelan"
+            viewTransition
             className="group inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 backdrop-blur-sm transition-colors hover:border-primary/50"
           >
             <span className="relative flex size-2">
@@ -58,16 +67,18 @@ export function Hero() {
         <h1 className="font-display relative leading-[0.92] text-foreground">
           <span className="sr-only">{SITE.name}</span>
           <span aria-hidden>
-            <TextAnimate as="span" by="character" animation="blurInUp" className={NAME_SIZE}>
+            <TextAnimate as="span" by="character" variants={LETTER} duration={0.45} once delay={start} className={`${NAME_SIZE} overflow-hidden pb-[0.06em]`}>
               Muller
             </TextAnimate>
             <span className="relative inline-block">
               <TextAnimate
                 as="span"
                 by="character"
-                animation="blurInUp"
-                delay={0.35}
-                className={`${NAME_SIZE} text-transparent [-webkit-text-stroke:2px_var(--foreground)] sm:[-webkit-text-stroke:2.5px_var(--foreground)]`}
+                variants={LETTER}
+                duration={0.45}
+                once
+                delay={start + 0.2}
+                className={`${NAME_SIZE} overflow-hidden pb-[0.06em] text-transparent [-webkit-text-stroke:2px_var(--foreground)] sm:[-webkit-text-stroke:2.5px_var(--foreground)]`}
               >
                 Julien
               </TextAnimate>
@@ -77,7 +88,7 @@ export function Hero() {
                 className="absolute -bottom-1 left-0 h-[0.09em] w-full text-primary sm:-bottom-2"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 1.1, delay: 1.1, ease: [0.65, 0, 0.35, 1] }}
+                transition={{ duration: 1.1, delay: start + 0.95, ease: [0.65, 0, 0.35, 1] }}
               >
                 <motion.path
                   d="M2 18 C 100 8, 300 8, 398 16"
@@ -92,7 +103,7 @@ export function Hero() {
         </h1>
 
         <div className="mt-8 min-h-[3.5rem] max-w-xl text-balance text-base text-muted-foreground sm:min-h-[4rem] sm:text-lg">
-          <TypingAnimation as="p" duration={28} delay={1400} className="font-normal leading-relaxed">
+          <TypingAnimation as="p" duration={16} delay={(start + 0.8) * 1000} className="font-normal leading-relaxed">
             Je conçois et développe des applications web rapides, robustes et soignées — du back-end à l'interface.
           </TypingAnimation>
         </div>
@@ -100,11 +111,10 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 2.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.6, delay: start + 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
         >
           <ShimmerButton
-            data-cursor="Découvrir"
             background="var(--foreground)"
             shimmerColor="var(--primary)"
             className="text-primary-foreground"
@@ -117,7 +127,6 @@ export function Hero() {
             variant="outline"
             size="lg"
             className="h-11 rounded-full px-5"
-            data-cursor="Télécharger"
             nativeButton={false}
             render={<a href={SITE.cv} download />}
           >
@@ -126,11 +135,11 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-end justify-between px-6 pb-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-end justify-between px-6 pb-8">
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: start + 1 }}
           className="hidden flex-col gap-1 sm:flex"
         >
           <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground/70">
@@ -146,7 +155,7 @@ export function Hero() {
           href="#about"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: start + 1.1 }}
           className="group ml-auto flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
           aria-label="Défiler vers la section suivante"
         >

@@ -1,7 +1,7 @@
 import { BlurFade } from '@/components/ui/blur-fade'
 import { cn } from '@/lib/utils'
-import { GameHeading } from './GameHeading'
-import { LoopVideo } from './LoopVideo'
+import { ProjectHeading } from '@/features/project/ProjectHeading'
+import { LoopVideo } from '@/components/common/LoopVideo'
 
 function Controls({ items }) {
   return (
@@ -23,13 +23,13 @@ function Controls({ items }) {
 export function Gameplay({ steps, controls }) {
   return (
     <section className="py-24 sm:py-36">
-      <div className="mx-auto w-full max-w-6xl px-6">
-        <GameHeading title="Comment on joue">
+      <div className="mx-auto w-full max-w-7xl px-6">
+        <ProjectHeading title="Comment on joue">
           Une manche commence, la ville se remplit. Il faut tuer tous les zombies pour souffler dix secondes, puis la suivante démarre, plus dure.
-        </GameHeading>
+        </ProjectHeading>
         <div className="space-y-20 sm:space-y-28">
           {steps.map((step, i) => (
-            <div key={step.title} className="grid items-center gap-8 lg:grid-cols-[1.9fr_1fr] lg:gap-14">
+            <div key={step.title} className={cn('grid items-center gap-8 lg:gap-12', i % 2 === 1 ? 'lg:grid-cols-[1fr_2.4fr]' : 'lg:grid-cols-[2.4fr_1fr]')}>
               <BlurFade inView offset={24} className={cn(i % 2 === 1 && 'lg:order-2')}>
                 <LoopVideo src={step.video} poster={step.poster} label={step.title} className="aspect-video rounded-2xl ring-1 ring-border" />
               </BlurFade>

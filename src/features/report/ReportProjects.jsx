@@ -15,8 +15,7 @@ export function ReportProjects({ ids }) {
         {projects.map((p) => (
           <Link
             key={p.id}
-            to={`/projets/${p.id}`}
-            data-cursor={`Voir ${p.title}`}
+            viewTransition to={`/projets/${p.id}`}
             className="group flex items-center gap-5 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
           >
             <img src={p.cover} alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-32 shrink-0 rounded-lg border border-border object-cover object-top" />

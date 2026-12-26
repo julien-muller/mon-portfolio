@@ -24,8 +24,8 @@ export function Navbar() {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6 sm:pt-5"
     >
-      <div className="flex w-full max-w-6xl items-center justify-between rounded-full border border-border/80 bg-background/80 px-3 py-2 shadow-sm backdrop-blur-md sm:px-4">
-        <Link to="/" aria-label="Accueil" data-cursor="Accueil" className="flex items-center gap-2">
+      <div className="flex w-full max-w-7xl items-center justify-between rounded-full border border-border/80 bg-background/80 px-3 py-2 shadow-sm backdrop-blur-md sm:px-4">
+        <Link to="/" aria-label="Accueil" className="flex items-center gap-2">
           <span className="flex size-9 items-center justify-center rounded-full border border-foreground text-sm font-semibold tracking-tight">
             MJ
           </span>

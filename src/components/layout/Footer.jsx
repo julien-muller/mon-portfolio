@@ -4,7 +4,7 @@ import { SITE } from '@/data/site'
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border">
-      <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-8">
+      <div className="mx-auto w-full max-w-7xl px-6 pt-16 pb-8">
         <p className="font-display text-[14vw] leading-none font-bold tracking-tighter sm:text-[9rem]">
           <LineShadowText data-text="Muller." shadowColor="var(--primary)">Muller.</LineShadowText>
         </p>

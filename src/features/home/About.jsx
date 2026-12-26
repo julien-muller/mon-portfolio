@@ -81,7 +81,7 @@ export function About() {
         Je construis des applications web de bout en bout, de l'API à l'interface, avec le goût du détail et de la performance.
       </TextReveal>
 
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-7xl px-6">
         <SectionHeading eyebrow="À propos" title="Un peu plus sur moi." />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6">

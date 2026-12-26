@@ -40,7 +40,7 @@ export function Contact() {
   return (
     <section id="contact" className="relative w-full overflow-hidden bg-muted/30 py-24 sm:py-32">
       <Ripple mainCircleSize={260} className="[mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-2">
         <div>
           <SectionHeading
             eyebrow="Contact"
@@ -49,7 +49,7 @@ export function Contact() {
             className="mb-8"
           />
           <BlurFade inView delay={0.2} className="space-y-3">
-            <Button variant="outline" className="h-12 w-full justify-between rounded-xl px-4 text-base" onClick={copyEmail} data-cursor="Copier">
+            <Button variant="outline" className="h-12 w-full justify-between rounded-xl px-4 text-base" onClick={copyEmail}>
               <span className="flex items-center gap-2"><Mail className="text-primary" /> {SITE.email}</span>
               {copied ? <Check className="text-emerald-500" /> : <Copy className="text-muted-foreground" />}
             </Button>
@@ -79,7 +79,7 @@ export function Contact() {
                 <Label htmlFor="message">Message</Label>
                 <Textarea id="message" name="message" required rows={5} />
               </div>
-              <InteractiveHoverButton type="submit" data-cursor="Envoyer" className="h-12 w-full text-base">
+              <InteractiveHoverButton type="submit" className="h-12 w-full text-base">
                 Envoyer
               </InteractiveHoverButton>
             </form>

@@ -12,17 +12,17 @@ export function ProjectReport({ project }) {
 
   return (
     <section className="py-20">
-      <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-7xl px-6">
         <BlurFade inView offset={20}>
           <Link
+            viewTransition
             to={`/rapports/${report.id}`}
-            data-cursor="Lire le rapport"
             className="group grid items-center gap-8 overflow-hidden rounded-3xl border border-border bg-card p-6 transition-colors hover:border-primary/40 sm:grid-cols-[auto_1fr] sm:p-8"
           >
             <ReportCover report={report} />
             <div>
-              <p className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-primary">
-                <FileText className="size-4" /> Pour aller plus loin · Rapport d’alternance {report.year}
+              <p className="mb-2 flex items-center gap-2 text-sm font-medium text-primary">
+                <FileText className="size-4" /> Rapport d’alternance {report.year}
               </p>
               <p className="font-display text-2xl leading-tight font-bold tracking-tight text-balance sm:text-3xl">{report.title}</p>
               <p className="mt-3 max-w-2xl text-muted-foreground">

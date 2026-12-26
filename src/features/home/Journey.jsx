@@ -26,7 +26,7 @@ function Timeline({ entries }) {
 export function Journey() {
   return (
     <section id="journey" className="w-full py-24 sm:py-32">
-      <div className="mx-auto grid w-full max-w-6xl gap-16 px-6 lg:grid-cols-[1.1fr_1fr]">
+      <div className="mx-auto grid w-full max-w-7xl gap-16 px-6 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <SectionHeading eyebrow="Parcours" title="Expérience & formation." className="mb-8" />
           <BlurFade inView delay={0.1}>
