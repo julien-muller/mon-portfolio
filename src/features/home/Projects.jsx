@@ -21,7 +21,7 @@ function ProjectCover({ project }) {
     return <div className={cn('overflow-hidden rounded-xl shadow-xl ring-1 ring-foreground/10', COVER_MOTION)}>{image}</div>
   }
   return (
-    <BrowserFrame url={`${project.id}.uha.fr`} className={COVER_MOTION}>
+    <BrowserFrame url={project.url ?? `${project.id}.uha.fr`} className={COVER_MOTION}>
       {image}
     </BrowserFrame>
   )

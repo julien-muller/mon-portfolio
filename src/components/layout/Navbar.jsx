@@ -14,9 +14,8 @@ const to = (id) => ({ pathname: '/', hash: `#${id}` })
 
 export function Navbar() {
   const { pathname } = useLocation()
-  const onHome = !pathname.startsWith('/projets')
   const sectionActive = useActiveSection(IDS)
-  const active = onHome ? sectionActive : 'projects'
+  const active = pathname.startsWith('/projets') ? 'projects' : pathname.startsWith('/rapports') ? 'reports' : sectionActive
 
   return (
     <motion.header

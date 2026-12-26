@@ -12,6 +12,7 @@ export const NAV_LINKS = [
   { label: 'Accueil', id: 'home' },
   { label: 'À propos', id: 'about' },
   { label: 'Projets', id: 'projects' },
+  { label: 'Rapports', id: 'reports' },
   { label: 'Parcours', id: 'journey' },
   { label: 'Contact', id: 'contact' },
 ]

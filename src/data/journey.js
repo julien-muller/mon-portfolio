@@ -1,10 +1,10 @@
 export const EXPERIENCES = [
   {
     title: 'Développeur Full-Stack en alternance',
-    company: 'NUC ELAN — Université de Haute-Alsace',
+    company: 'NCU ÉLAN — Université de Haute-Alsace',
     period: 'Depuis sept. 2025',
     description:
-      "Conception et développement de Goelan, un chatbot d'orientation post-bac propulsé par Mistral AI et un système RAG, avec interface d'administration complète.",
+      "Développement de GOELAN, le chatbot IA d'orientation de l'UHA : refonte de l'architecture RAG pour plusieurs universités (hiérarchie à 10 niveaux, Qdrant, pipeline LLM adaptative) et conception, en binôme, de Goelan Metrics, la plateforme de supervision du chatbot.",
   },
   {
     title: 'Stagiaire Développeur WordPress',

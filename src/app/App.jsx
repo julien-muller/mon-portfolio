@@ -10,6 +10,7 @@ import { Footer } from '@/components/layout/Footer'
 import { QuickDock } from '@/components/layout/QuickDock'
 import Home from '@/pages/Home'
 const ProjectPage = lazy(() => import('@/pages/ProjectPage'))
+const ReportPage = lazy(() => import('@/pages/ReportPage'))
 
 /** Gère le scroll entre routes : ancre (#section) ou retour en haut. */
 function ScrollManager() {
@@ -38,6 +39,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projets/:id" element={<Suspense fallback={<div className="min-h-svh" />}><ProjectPage /></Suspense>} />
+          <Route path="/rapports/:id" element={<Suspense fallback={<div className="min-h-svh" />}><ReportPage /></Suspense>} />
           <Route path="*" element={<Home />} />
         </Routes>
         </motion.div>

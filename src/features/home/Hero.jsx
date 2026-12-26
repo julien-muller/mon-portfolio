@@ -49,7 +49,7 @@ export function Hero() {
               <span className="relative inline-flex size-2 rounded-full bg-primary" />
             </span>
             <AnimatedShinyText className="mx-0 text-xs font-medium uppercase tracking-[0.18em]">
-              {SITE.role} · alternant chez NUC ELAN
+              {SITE.role} · alternant chez NCU ÉLAN
             </AnimatedShinyText>
             <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>

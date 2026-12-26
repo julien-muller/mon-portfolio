@@ -8,6 +8,8 @@ import { ProjectGallery } from '@/features/project/ProjectGallery'
 import { ProjectResults } from '@/features/project/ProjectResults'
 import { NextProject } from '@/features/project/NextProject'
 import { GamePage } from '@/features/game/GamePage'
+import { ProjectStory } from '@/features/project/ProjectStory'
+import { ProjectReport } from '@/features/project/ProjectReport'
 
 export default function ProjectPage() {
   const { id } = useParams()
@@ -40,8 +42,10 @@ export default function ProjectPage() {
         reverse
         muted
       />
+      <ProjectStory project={project} />
       <ProjectGallery items={project.gallery} />
       <ProjectResults project={project} />
+      <ProjectReport project={project} />
       <NextProject project={getProject(project.next)} />
     </article>
   )
