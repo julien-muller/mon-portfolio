@@ -38,6 +38,8 @@ Le site est publié sur GitHub Pages : https://julien-muller.github.io/mon-portf
 - Chaque push (`develop` ou `main`) lance le lint et le build.
 - Un push sur `main` publie en plus le site (`.github/workflows/ci-cd.yml`).
 
+Le build écrit un HTML par page avec son titre et sa description (`src/data/seo.js`), ainsi que `sitemap.xml` pour Google.
+
 Les fichiers de `public/` s'appellent avec `publicPath('…')`, car le site est servi dans un sous-dossier.
 
 ## Composants

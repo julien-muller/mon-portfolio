@@ -9,6 +9,7 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { QuickDock } from '@/components/layout/QuickDock'
 import { usePauseOffscreen } from '@/hooks/use-pause-offscreen'
+import { getPage } from '@/data/seo'
 import Home from '@/pages/Home'
 
 const loadProjectPage = () => import('@/pages/ProjectPage')
@@ -53,6 +54,9 @@ export default function App() {
   const [ready, setReady] = useState(reducedMotion)
   const reveal = useCallback(() => setReady(true), [])
   usePreloadPages()
+  useEffect(() => {
+    document.title = getPage(pathname).title
+  }, [pathname])
   usePauseOffscreen(ready)
 
   return (
