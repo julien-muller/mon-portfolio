@@ -9,7 +9,7 @@ export const SITE = {
   github: 'https://github.com/julien-muller',
   // `null` : le lien ou l'image n'est pas affiché. À remplir dès que c'est prêt.
   linkedin: null, // ex. 'https://www.linkedin.com/in/…'
-  cv: null, // ex. publicPath('cv.pdf'), à déposer dans public/
+  cv: publicPath('cv.pdf'),
   photo: publicPath('photo.webp'),
 }
 

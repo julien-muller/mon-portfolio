@@ -29,7 +29,9 @@ Le contenu (projets, parcours, compétences) vit dans `src/data/` : aucun texte 
 
 ## À compléter
 
-- `src/data/site.js` : `linkedin` et `cv`. Tant qu'ils valent `null`, le site ne les affiche pas.
+- `src/data/site.js` : `linkedin`. Tant qu'il vaut `null`, le site ne l'affiche pas.
+
+Le CV est le fichier `public/cv.pdf` : pour le mettre à jour, il suffit de le remplacer.
 
 ## Mise en ligne
 
