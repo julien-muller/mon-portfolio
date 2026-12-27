@@ -1,4 +1,6 @@
-const asset = (file) => `/projects/metrics/${file}`
+import { publicPath } from '@/lib/public-path'
+
+const asset = (file) => publicPath(`projects/metrics/${file}`)
 
 export const GOELAN_METRICS = {
   id: 'goelan-metrics',
@@ -7,7 +9,7 @@ export const GOELAN_METRICS = {
   summary:
     "Plateforme de pilotage conçue en binôme avec Maxime Gangneux, notre premier chantier : supervision de l'activité du chatbot, exécution de scripts suivie en temps réel et évaluation objective de la qualité des réponses.",
   accent: '#10b981',
-  logo: '/logos/goelan-metrics.webp',
+  logo: publicPath('logos/goelan-metrics.webp'),
   url: 'metrics · goelan',
   cover: asset('dashboard.webp'),
   video: null,

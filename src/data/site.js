@@ -1,3 +1,5 @@
+import { publicPath } from '@/lib/public-path'
+
 export const SITE = {
   name: 'Julien Muller',
   role: 'Développeur Full-Stack',
@@ -7,8 +9,8 @@ export const SITE = {
   github: 'https://github.com/julien-muller',
   // `null` : le lien ou l'image n'est pas affiché. À remplir dès que c'est prêt.
   linkedin: null, // ex. 'https://www.linkedin.com/in/…'
-  cv: null, // ex. '/cv.pdf', à déposer dans public/
-  photo: '/photo.webp',
+  cv: null, // ex. publicPath('cv.pdf'), à déposer dans public/
+  photo: publicPath('photo.webp'),
 }
 
 export const NAV_LINKS = [

@@ -1,3 +1,5 @@
+import { publicPath } from '@/lib/public-path'
+
 /**
  * Rapports d'alternance.
  * Pour publier un nouveau rapport : déposer le PDF (et une couverture .webp) dans /public/rapports,
@@ -15,8 +17,8 @@ export const REPORTS = [
     title: "Extension de l'architecture RAG et développement d'une plateforme de supervision pour le chatbot GOELAN",
     organisation: ORGANISATION,
     school: SCHOOL,
-    pdf: '/rapports/rapport-alternance-2025-2026.pdf',
-    cover: '/rapports/rapport-alternance-2025-2026.webp',
+    pdf: publicPath('rapports/rapport-alternance-2025-2026.pdf'),
+    cover: publicPath('rapports/rapport-alternance-2025-2026.webp'),
     pages: 25,
     summary:
       "Comment faire évoluer GOELAN, dans son architecture comme dans ses outils de pilotage, pour un déploiement élargi à plusieurs établissements dans le cadre de Parcoursup 2026 ? Le rapport présente le service ÉLAN, le chatbot existant et ses limites, puis les deux réalisations de l'année : la plateforme Goelan Metrics et la refonte de l'architecture RAG.",

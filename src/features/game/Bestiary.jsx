@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { GameHeading } from './GameHeading'
 import { LoopVideo } from '@/components/common/LoopVideo'
+import { publicPath } from '@/lib/public-path'
 
 const STATS = [
   { key: 'health', label: 'Vie', max: 450 },
@@ -28,7 +29,7 @@ function StatBar({ label, value, max, unit = '' }) {
 export function Bestiary({ zombies }) {
   const [active, setActive] = useState(0)
   const zombie = zombies[active]
-  const base = `/projects/zoby-zombs/zombie-${zombie.id}`
+  const base = publicPath(`projects/zoby-zombs/zombie-${zombie.id}`)
 
   return (
     <section className="bg-muted/30 py-24 sm:py-36">

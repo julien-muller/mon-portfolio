@@ -1,4 +1,6 @@
-const asset = (file) => `/projects/goelan/${file}`
+import { publicPath } from '@/lib/public-path'
+
+const asset = (file) => publicPath(`projects/goelan/${file}`)
 
 export const GOELAN = {
   id: 'goelan',
@@ -7,7 +9,7 @@ export const GOELAN = {
   summary:
     "Agent conversationnel qui aide les lycéens à choisir leur formation. Avec Maxime Gangneux, nous avons redessiné son interface, amélioré ses outils de recherche, refait son administration et préparé son architecture à accueillir l'Université de Strasbourg.",
   accent: '#2563eb',
-  logo: '/logos/goelan.webp',
+  logo: publicPath('logos/goelan.webp'),
   url: 'goelan.uha.fr',
   live: 'https://goelan.uha.fr',
   cover: asset('home.webp'),

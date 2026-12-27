@@ -1,4 +1,6 @@
-const asset = (file) => `/projects/kidslab/${file}`
+import { publicPath } from '@/lib/public-path'
+
+const asset = (file) => publicPath(`projects/kidslab/${file}`)
 
 export const KIDSLAB = {
   id: 'kidslab',

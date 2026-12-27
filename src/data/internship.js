@@ -1,4 +1,5 @@
 import { HADI, JULIEN, MAXIME } from './people'
+import { publicPath } from '@/lib/public-path'
 
 /** L'alternance au NCU ÉLAN : le cadre commun de Goelan et de Goelan Metrics. */
 export const INTERNSHIP = {
@@ -11,9 +12,9 @@ export const INTERNSHIP = {
   ],
   team: [JULIEN, MAXIME, HADI],
   partners: [
-    { src: '/logos/uha.svg', name: 'Université de Haute-Alsace' },
-    { src: '/logos/elan.svg', name: 'Projet ÉLAN' },
-    { src: '/logos/france-2030.svg', name: 'France 2030' },
-    { src: '/logos/anr.svg', name: 'Agence nationale de la recherche' },
+    { src: publicPath('logos/uha.svg'), name: 'Université de Haute-Alsace' },
+    { src: publicPath('logos/elan.svg'), name: 'Projet ÉLAN' },
+    { src: publicPath('logos/france-2030.svg'), name: 'France 2030' },
+    { src: publicPath('logos/anr.svg'), name: 'Agence nationale de la recherche' },
   ],
 }

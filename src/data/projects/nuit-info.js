@@ -1,7 +1,8 @@
 import { MEGA_BYTES } from '../people'
+import { publicPath } from '@/lib/public-path'
 
 /** Nuit de l'Info 2026 — équipe Les Mega Bytes. Les vidéos sont tournées dans le jeu lui-même. */
-const asset = (file) => `/projects/nuit-info/${file}`
+const asset = (file) => publicPath(`projects/nuit-info/${file}`)
 
 export const NUIT_INFO = {
   id: 'nuit-info',

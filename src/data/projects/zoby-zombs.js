@@ -1,10 +1,11 @@
 import { JULIEN, MAXIME } from '../people'
+import { publicPath } from '@/lib/public-path'
 
 /**
  * ZOBY ZOMB'S — contenu de la page dédiée (features/game).
  * Les chiffres (vie, dégâts, vitesse, manches…) viennent des ressources du jeu Godot.
  */
-const asset = (file) => `/projects/zoby-zombs/${file}`
+const asset = (file) => publicPath(`projects/zoby-zombs/${file}`)
 
 export const ZOBY_ZOMBS = {
   id: 'zoby-zombs',

@@ -31,6 +31,15 @@ Le contenu (projets, parcours, compétences) vit dans `src/data/` : aucun texte 
 
 - `src/data/site.js` : `linkedin` et `cv`. Tant qu'ils valent `null`, le site ne les affiche pas.
 
+## Mise en ligne
+
+Le site est publié sur GitHub Pages : https://julien-muller.github.io/mon-portfolio/
+
+- Chaque push (`develop` ou `main`) lance le lint et le build.
+- Un push sur `main` publie en plus le site (`.github/workflows/ci-cd.yml`).
+
+Les fichiers de `public/` s'appellent avec `publicPath('…')`, car le site est servi dans un sous-dossier.
+
 ## Composants
 
 Ajoutés via les registries shadcn (`components.json`) :
