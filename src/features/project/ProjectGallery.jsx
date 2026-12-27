@@ -7,6 +7,10 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Lens } from '@/components/ui/lens'
 import { cn } from '@/lib/utils'
 
+// En sombre : verre teinté, pour garder la transparence tout en restant lisible sur les captures claires.
+const ARROW =
+  'size-10 rounded-full dark:border-white/25 dark:bg-black/50 dark:text-white dark:backdrop-blur-md dark:hover:bg-black/70 dark:hover:text-white'
+
 export function ProjectGallery({ items }) {
   const [api, setApi] = useState()
   const [current, setCurrent] = useState(0)
@@ -41,8 +45,8 @@ export function ProjectGallery({ items }) {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-2 size-10 rounded-full" />
-            <CarouselNext className="right-2 size-10 rounded-full" />
+            <CarouselPrevious className={cn('left-2', ARROW)} />
+            <CarouselNext className={cn('right-2', ARROW)} />
           </Carousel>
 
           <div className="mx-auto mt-6 max-w-2xl text-center">
@@ -57,7 +61,7 @@ export function ProjectGallery({ items }) {
                   type="button"
                   aria-label={`Image ${i + 1}`}
                   onClick={() => api?.scrollTo(i)}
-                  className={cn('h-1.5 rounded-full transition-all', i === current ? 'w-6 bg-primary' : 'w-1.5 bg-border')}
+                  className={cn('h-1.5 rounded-full transition-all', i === current ? 'w-6 bg-primary' : 'w-1.5 bg-foreground/25 hover:bg-foreground/50')}
                 />
               ))}
             </div>

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
 
 import { BubbleBackground } from '@/components/common/BubbleBackground'
+import { Hint } from '@/components/common/Hint'
 import { TextAnimate } from '@/components/ui/text-animate'
 import { TypingAnimation } from '@/components/ui/typing-animation'
 import { ShimmerButton } from '@/components/ui/shimmer-button'
@@ -49,20 +50,22 @@ export function Hero() {
           transition={{ duration: 0.5, delay: START }}
           className="mb-6"
         >
-          <Link
-            to="/projets/goelan"
-            viewTransition
-            className="group inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 backdrop-blur-sm transition-colors hover:border-primary/50"
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-primary" />
-            </span>
-            <AnimatedShinyText className="mx-0 text-xs font-medium uppercase tracking-[0.18em]">
-              {SITE.role} · alternant chez NCU ÉLAN
-            </AnimatedShinyText>
-            <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          <Hint text="Découvrir Goelan, mon projet en alternance" side="bottom">
+            <Link
+              to="/projets/goelan"
+              viewTransition
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 backdrop-blur-sm transition-colors hover:border-primary/50"
+            >
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary" />
+              </span>
+              <AnimatedShinyText className="mx-0 text-xs font-medium uppercase tracking-[0.18em]">
+                {SITE.role} · alternant chez NCU ÉLAN
+              </AnimatedShinyText>
+              <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Hint>
         </motion.div>
 
         <div className="flex flex-col items-center gap-6 lg:flex-row lg:gap-14">
@@ -158,18 +161,15 @@ export function Hero() {
         </motion.div>
 
         <motion.a
-          href="#about"
+          href="#profil"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: START + 1.1 }}
-          className="group ml-auto flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
-          aria-label="Défiler vers la section suivante"
+          className="group mx-auto flex items-center gap-2 rounded-full py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground sm:mr-0"
         >
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em]">Scroll</span>
-          <span className="flex size-9 items-center justify-center rounded-full border border-border transition-colors group-hover:border-primary group-hover:bg-primary">
-            <span className="flex [animation:hint_1.6s_ease-in-out_infinite]">
-              <ArrowDown className="size-4 transition-colors group-hover:text-primary-foreground" />
-            </span>
+          En savoir plus sur moi
+          <span className="flex size-5 items-center justify-center overflow-hidden text-primary">
+            <ArrowDown className="size-4 [animation:arrow-fall_2.6s_cubic-bezier(0.65,0,0.35,1)_infinite]" />
           </span>
         </motion.a>
       </div>

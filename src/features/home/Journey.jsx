@@ -1,24 +1,44 @@
+import { useRef } from 'react'
 import { Briefcase, GraduationCap } from 'lucide-react'
+import { motion, useReducedMotion, useScroll } from 'motion/react'
 
+import { Hint } from '@/components/common/Hint'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { Badge } from '@/components/ui/badge'
 import { EDUCATION, EXPERIENCES } from '@/data/journey'
-import { SKILL_GROUPS } from '@/data/skills'
+import { SKILL_GROUPS, projectsUsing } from '@/data/skills'
 
+/** La ligne se remplit jusqu'à 65 % de la hauteur de l'écran ; chaque point s'allume quand elle l'atteint. */
 function Timeline({ entries }) {
+  const ref = useRef(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.65', 'end 0.65'] })
+
   return (
-    <ol className="relative ml-2 space-y-8 border-l border-border pl-8">
-      {entries.map((entry) => (
-        <li key={entry.title} className="relative">
-          <span className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full border-2 border-primary bg-background" />
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{entry.period}</span>
-          <h4 className="mt-1 text-lg font-semibold sm:text-xl">{entry.title}</h4>
-          <p className="text-sm font-medium text-foreground/70">{entry.company}</p>
-          <p className="mt-2 leading-relaxed text-muted-foreground">{entry.description}</p>
-        </li>
-      ))}
-    </ol>
+    <div ref={ref} className="relative ml-2">
+      <motion.span aria-hidden style={{ scaleY: reduced ? 1 : scrollYProgress }} className="absolute inset-y-0 left-0 w-px origin-top bg-primary" />
+      <ol className="space-y-8 border-l border-border pl-8">
+        {entries.map((entry) => (
+          <li key={entry.title} className="relative">
+            <span className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full border-2 border-primary bg-background">
+              <motion.span
+                aria-hidden
+                initial={{ opacity: reduced ? 1 : 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ margin: '9999px 0px -35% 0px' }}
+                transition={{ duration: 0.25 }}
+                className="absolute -inset-px rounded-full bg-primary"
+              />
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">{entry.period}</span>
+            <h4 className="mt-1 text-lg font-semibold sm:text-xl">{entry.title}</h4>
+            <p className="text-sm font-medium text-foreground/70">{entry.company}</p>
+            <p className="mt-2 leading-relaxed text-muted-foreground">{entry.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -57,9 +77,11 @@ export function Journey() {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <Badge key={item} variant="secondary" className="h-7 px-3 text-sm transition-colors hover:bg-primary hover:text-primary-foreground">
-                      {item}
-                    </Badge>
+                    <Hint key={item} text={projectsUsing(item)}>
+                      <Badge variant="secondary" className="h-7 px-3 text-sm transition-colors hover:bg-primary hover:text-primary-foreground">
+                        {item}
+                      </Badge>
+                    </Hint>
                   ))}
                 </div>
               </BlurFade>

@@ -1,10 +1,9 @@
-import { ArrowUpRight, Copy, Mail, Phone } from 'lucide-react'
-import { toast } from 'sonner'
+import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 
+import { CopyButton } from '@/components/common/CopyButton'
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { GithubIcon, LinkedinIcon } from '@/components/common/icons'
 import { BlurFade } from '@/components/ui/blur-fade'
-import { Button } from '@/components/ui/button'
 import { Ripple } from '@/components/ui/ripple'
 import { SITE } from '@/data/site'
 
@@ -17,15 +16,6 @@ const CONTACTS = [
   { label: 'GitHub', icon: GithubIcon, value: withoutProtocol(SITE.github), href: SITE.github },
   { label: 'LinkedIn', icon: LinkedinIcon, value: withoutProtocol(SITE.linkedin), href: SITE.linkedin },
 ].filter(({ href }) => href)
-
-async function copyToClipboard(label, value) {
-  try {
-    await navigator.clipboard.writeText(value)
-    toast.success(`${label} copié`)
-  } catch {
-    toast.error('La copie n’a pas fonctionné')
-  }
-}
 
 function ContactRow({ label, icon: Icon, value, href, copy }) {
   const external = href.startsWith('http')
@@ -47,11 +37,7 @@ function ContactRow({ label, icon: Icon, value, href, copy }) {
           <ArrowUpRight className="mr-3 ml-auto size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         )}
       </a>
-      {copy && (
-        <Button variant="ghost" size="icon" className="size-11 shrink-0 rounded-full text-muted-foreground" aria-label={`Copier : ${label}`} onClick={() => copyToClipboard(label, value)}>
-          <Copy className="size-5" />
-        </Button>
-      )}
+      {copy && <CopyButton label={label} value={value} />}
     </div>
   )
 }

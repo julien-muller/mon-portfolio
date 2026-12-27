@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Menu } from 'lucide-react'
+import { Highlight, HighlightItem } from '@animate-ui/react/primitives/effects/highlight'
 
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -10,6 +11,8 @@ import { NAV_LINKS } from '@/data/site'
 import { cn } from '@/lib/utils'
 
 const IDS = NAV_LINKS.map((l) => l.id)
+// Le fond de l'onglet actif glisse à l'horizontale seulement, sans rebond
+const SLIDE = { duration: 0.35, ease: [0.16, 1, 0.3, 1], top: { duration: 0 }, height: { duration: 0 } }
 const to = (id) => ({ pathname: '/', hash: `#${id}` })
 
 export function Navbar() {
@@ -31,21 +34,32 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.id}
-              to={to(link.id)}
-              onClick={() => selectSection(link.id)}
-              aria-current={active === link.id ? 'true' : undefined}
-              className={cn(
-                'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300',
-                active === link.id ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav aria-label="Navigation principale" className="hidden md:block">
+          <Highlight
+            mode="parent"
+            controlledItems
+            value={active}
+            click={false}
+            transition={SLIDE}
+            containerClassName="flex items-center gap-1"
+            className="rounded-full bg-muted"
+          >
+            {NAV_LINKS.map((link) => (
+              <HighlightItem key={link.id} value={link.id}>
+                <Link
+                  to={to(link.id)}
+                  onClick={() => selectSection(link.id)}
+                  aria-current={active === link.id ? 'true' : undefined}
+                  className={cn(
+                    'block rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300',
+                    active === link.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {link.label}
+                </Link>
+              </HighlightItem>
+            ))}
+          </Highlight>
         </nav>
 
         <div className="flex items-center gap-1">

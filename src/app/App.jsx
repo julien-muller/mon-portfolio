@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 
+import { TooltipProvider } from '@animate-ui/react/primitives/tooltip'
+
 import { Toaster } from '@/components/ui/sonner'
 import { Intro } from '@/components/common/Intro'
 import { SitePointer } from '@/components/common/SitePointer'
@@ -64,7 +66,7 @@ export default function App() {
       {!reducedMotion && <Intro onReveal={reveal} />}
       <SitePointer />
       {ready && (
-        <>
+        <TooltipProvider openDelay={200}>
           <ScrollManager />
           <ScrollProgress className="top-0 z-[60] h-0.5 bg-none bg-primary" />
           <Navbar />
@@ -80,7 +82,7 @@ export default function App() {
           </main>
           <Footer />
           <QuickDock />
-        </>
+        </TooltipProvider>
       )}
       <Toaster position="bottom-right" />
     </>

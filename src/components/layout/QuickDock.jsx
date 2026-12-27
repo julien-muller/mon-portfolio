@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUp, FileDown, Mail } from 'lucide-react'
 
 import { Dock, DockIcon } from '@/components/ui/dock'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Hint } from '@/components/common/Hint'
 import { GithubIcon, LinkedinIcon } from '@/components/common/icons'
 import { SITE } from '@/data/site'
 
@@ -14,6 +14,9 @@ const ITEMS = [
   { label: 'Email', icon: Mail, href: `mailto:${SITE.email}` },
   { label: 'Télécharger le CV', icon: FileDown, href: SITE.cv, download: true },
 ].filter(({ href, onClick }) => href || onClick)
+
+/** `after` : toute la pastille est cliquable, sans changer son apparence. */
+const TARGET = 'flex size-full items-center justify-center after:absolute after:inset-0 after:rounded-full'
 
 /** Dock macOS-like : apparaît une fois le hero dépassé (desktop). */
 export function QuickDock() {
@@ -41,22 +44,17 @@ export function QuickDock() {
             <Dock className="mt-0 bg-background/80 shadow-lg" iconSize={38} iconMagnification={56}>
               {ITEMS.map(({ label, icon: Icon, href, download, onClick }) => (
                 <DockIcon key={label} className="relative bg-muted/60 transition-colors hover:bg-primary hover:text-primary-foreground">
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
-                        href ? (
-                          <a href={href} download={download} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={label} />
-                        ) : (
-                          <button type="button" onClick={onClick} aria-label={label} />
-                        )
-                      }
-                      // `after` : toute la pastille est cliquable, sans changer son apparence
-                      className="flex size-full items-center justify-center after:absolute after:inset-0 after:rounded-full"
-                    >
-                      <Icon className="size-1/2" />
-                    </TooltipTrigger>
-                    <TooltipContent side="top">{label}</TooltipContent>
-                  </Tooltip>
+                  <Hint text={label} sideOffset={18}>
+                    {href ? (
+                      <a href={href} download={download} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" aria-label={label} className={TARGET}>
+                        <Icon className="size-1/2" />
+                      </a>
+                    ) : (
+                      <button type="button" onClick={onClick} aria-label={label} className={TARGET}>
+                        <Icon className="size-1/2" />
+                      </button>
+                    )}
+                  </Hint>
                 </DockIcon>
               ))}
             </Dock>

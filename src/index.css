@@ -111,8 +111,12 @@ html.has-pointer * {
 @keyframes wave {
   to { background-position-x: 1.6em; }
 }
-@keyframes hint {
-  50% { transform: translateY(5px); }
+/* La flèche tombe hors de sa pastille, puis revient par le haut */
+@keyframes arrow-fall {
+  0%, 60% { transform: translateY(0); }
+  79.9% { transform: translateY(200%); }
+  80% { transform: translateY(-200%); }
+  100% { transform: translateY(0); }
 }
 
 @layer base {
