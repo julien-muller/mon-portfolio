@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 
 import { Toaster } from '@/components/ui/sonner'
@@ -8,12 +8,15 @@ import { ScrollProgress } from '@/components/ui/scroll-progress'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { QuickDock } from '@/components/layout/QuickDock'
+import { usePauseOffscreen } from '@/hooks/use-pause-offscreen'
 import Home from '@/pages/Home'
 
 const loadProjectPage = () => import('@/pages/ProjectPage')
 const loadReportPage = () => import('@/pages/ReportPage')
 const ProjectPage = lazy(loadProjectPage)
 const ReportPage = lazy(loadReportPage)
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Gère le scroll entre routes : ancre (#section) ou retour en haut, sans défilement visible au changement de page. */
 function ScrollManager() {
@@ -36,53 +39,45 @@ function ScrollManager() {
   return null
 }
 
-/** Sur une page projet, tout le site prend la couleur du projet (voir `data-project` dans index.css). */
-function useProjectColor(pathname) {
-  const id = pathname.match(/^\/projets\/([\w-]+)/)?.[1]
-  useLayoutEffect(() => {
-    if (!id) return
-    document.documentElement.dataset.project = id
-    return () => {
-      delete document.documentElement.dataset.project
-    }
-  }, [id])
-}
-
-/** Précharge les pages en tâche de fond : la transition ne révèle jamais une page vide. */
+/** Précharge les pages pendant l'intro : la transition ne révèle jamais une page vide. */
 function usePreloadPages() {
   useEffect(() => {
-    const timer = setTimeout(() => {
-      loadProjectPage()
-      loadReportPage()
-    }, 1500)
-    return () => clearTimeout(timer)
+    loadProjectPage()
+    loadReportPage()
   }, [])
 }
 
 export default function App() {
   const { pathname } = useLocation()
-  useProjectColor(pathname)
+  // la page est montée au lever de l'intro : ses animations d'entrée ne jouent pas derrière
+  const [ready, setReady] = useState(reducedMotion)
+  const reveal = useCallback(() => setReady(true), [])
   usePreloadPages()
+  usePauseOffscreen(ready)
 
   return (
     <>
-      <ScrollManager />
-      <Intro />
+      {!reducedMotion && <Intro onReveal={reveal} />}
       <SitePointer />
-      <ScrollProgress className="top-0 z-[60] h-0.5 bg-none bg-primary" />
-      <Navbar />
-      <main className="w-full bg-background text-foreground">
-        <Suspense fallback={<div className="min-h-svh" />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projets/:id" element={<ProjectPage key={pathname} />} />
-            <Route path="/rapports/:id" element={<ReportPage key={pathname} />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
-        </Suspense>
-      </main>
-      <Footer />
-      <QuickDock />
+      {ready && (
+        <>
+          <ScrollManager />
+          <ScrollProgress className="top-0 z-[60] h-0.5 bg-none bg-primary" />
+          <Navbar />
+          <main className="w-full bg-background text-foreground">
+            <Suspense fallback={<div className="min-h-svh" />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/projets/:id" element={<ProjectPage key={pathname} />} />
+                <Route path="/rapports/:id" element={<ReportPage key={pathname} />} />
+                <Route path="*" element={<Home />} />
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+          <QuickDock />
+        </>
+      )}
       <Toaster position="bottom-right" />
     </>
   )

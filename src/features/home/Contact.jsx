@@ -7,12 +7,9 @@ import { GithubIcon, LinkedinIcon } from '@/components/common/icons'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { Textarea } from '@/components/ui/textarea'
 import { Ripple } from '@/components/ui/ripple'
-import { InteractiveHoverButton } from '@/components/ui/interactive-hover-button'
 import { SITE } from '@/data/site'
+import { ContactForm } from './ContactForm'
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
@@ -28,19 +25,10 @@ export function Contact() {
     }
   }
 
-  // Pas de backend : le formulaire ouvre le client mail avec le message prérempli.
-  const onSubmit = (e) => {
-    e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const subject = encodeURIComponent(`Contact portfolio — ${data.get('name')}`)
-    const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`)
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`
-  }
-
   return (
     <section id="contact" className="relative w-full overflow-hidden bg-muted/30 py-24 sm:py-32">
       <Ripple mainCircleSize={260} className="[mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         <div>
           <SectionHeading
             eyebrow="Contact"
@@ -57,32 +45,18 @@ export function Contact() {
               <Button variant="outline" className="h-12 flex-1 rounded-xl" nativeButton={false} render={<a href={SITE.github} target="_blank" rel="noreferrer" />}>
                 <GithubIcon /> GitHub
               </Button>
-              <Button variant="outline" className="h-12 flex-1 rounded-xl" nativeButton={false} render={<a href={SITE.linkedin} target="_blank" rel="noreferrer" />}>
-                <LinkedinIcon /> LinkedIn
-              </Button>
+              {SITE.linkedin && (
+                <Button variant="outline" className="h-12 flex-1 rounded-xl" nativeButton={false} render={<a href={SITE.linkedin} target="_blank" rel="noreferrer" />}>
+                  <LinkedinIcon /> LinkedIn
+                </Button>
+              )}
             </div>
           </BlurFade>
         </div>
 
         <BlurFade inView delay={0.15}>
-          <Card className="p-6 [--card-spacing:--spacing(0)]">
-            <form onSubmit={onSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">Nom</Label>
-                <Input id="name" name="name" required autoComplete="name" className="h-10" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" name="email" type="email" required autoComplete="email" className="h-10" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="message">Message</Label>
-                <Textarea id="message" name="message" required rows={5} />
-              </div>
-              <InteractiveHoverButton type="submit" className="h-12 w-full text-base">
-                Envoyer
-              </InteractiveHoverButton>
-            </form>
+          <Card className="p-6 sm:p-8 [--card-spacing:--spacing(0)]">
+            <ContactForm />
           </Card>
         </BlurFade>
       </div>

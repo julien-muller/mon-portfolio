@@ -1,8 +1,9 @@
 import { Maximize2 } from 'lucide-react'
 
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Dialog, DialogTrigger } from '@/components/ui/dialog'
+import { MediaDialog } from './MediaDialog'
 
-/** Rend son contenu cliquable : ouvre l'image `src` agrandie dans une modale. */
+/** Rend son contenu cliquable : ouvre l'image `src` en grand, entière à l'écran. */
 export function Zoomable({ src, alt, children }) {
   return (
     <Dialog>
@@ -16,10 +17,9 @@ export function Zoomable({ src, alt, children }) {
           <Maximize2 className="size-4" />
         </span>
       </DialogTrigger>
-      <DialogContent className="max-h-[92svh] w-[96vw] max-w-[96vw] overflow-auto p-3 sm:max-w-[96vw]">
-        <DialogTitle className="sr-only">{alt}</DialogTitle>
-        <img src={src} alt={alt} className="mx-auto block h-auto max-w-full rounded-lg bg-white" />
-      </DialogContent>
+      <MediaDialog title={alt}>
+        <img src={src} alt={alt} className="block h-auto max-h-[calc(100svh-7.5rem)] w-auto max-w-[96vw] rounded-xl bg-white" />
+      </MediaDialog>
     </Dialog>
   )
 }

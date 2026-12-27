@@ -28,7 +28,7 @@ export function ProjectReport({ project }) {
               <p className="mt-3 max-w-2xl text-muted-foreground">
                 Le contexte, les choix d’architecture et les résultats sont détaillés dans mon rapport ({report.pages} pages).
               </p>
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-all group-hover:gap-3 group-hover:bg-primary group-hover:text-primary-foreground">
+              <span className="mt-5 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 Lire le rapport <ArrowUpRight className="size-4" />
               </span>
             </div>

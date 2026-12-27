@@ -1,3 +1,5 @@
+import { JULIEN, MAXIME } from '../people'
+
 /**
  * ZOBY ZOMB'S — contenu de la page dédiée (features/game).
  * Les chiffres (vie, dégâts, vitesse, manches…) viennent des ressources du jeu Godot.
@@ -11,6 +13,7 @@ export const ZOBY_ZOMBS = {
   tagline: 'Survis à la nuit. De 1 à 4 joueurs.',
   summary:
     "Un défi entre deux amis : créer un jeu de zombies coopératif complet sous Godot. Une ville ouverte de nuit, des manches de plus en plus dures et un serveur maison pour jouer à quatre en ligne.",
+  accent: '#e5322d',
   cover: asset('cover.jpg'),
   stack: ['Godot 4', 'GDScript', 'Multijoueur', 'Docker'],
   context: { period: 'Nov. — Déc. 2026' },
@@ -29,15 +32,11 @@ export const ZOBY_ZOMBS = {
     ],
     team: [
       {
-        name: 'Julien Muller',
-        initials: 'JM',
-        url: 'https://github.com/julien-muller',
+        ...JULIEN,
         work: ['Armes et tir', 'IA et animations des zombies', 'Système de manches', 'Station-service et éclairages', 'Menus et serveurs'],
       },
       {
-        name: 'Maxime Gangneux',
-        initials: 'MG',
-        url: 'https://github.com/Maxime-Gangneux',
+        ...MAXIME,
         work: ['Construction de la ville', 'Personnage jouable', 'Déplacements et saut', 'Brouillard et ambiance'],
       },
     ],

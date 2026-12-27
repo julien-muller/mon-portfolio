@@ -1,17 +1,18 @@
-/**
- * Nuit de l'Info 2026 — équipe Les Mega Bytes.
- * Les heures de la chronologie viennent de l'historique git du projet.
- */
+import { MEGA_BYTES } from '../people'
+
+/** Nuit de l'Info 2026 — équipe Les Mega Bytes. Les vidéos sont tournées dans le jeu lui-même. */
 const asset = (file) => `/projects/nuit-info/${file}`
 
 export const NUIT_INFO = {
   id: 'nuit-info',
   title: 'Nuit de l’Info',
-  tagline: 'Un musée 3D, un casino et un robot guide, codés à six en une nuit.',
+  tagline: 'Un musée 3D, un casino et un robot guide, codés à six en une nuit',
   summary:
-    "Une nuit pour inventer et livrer un site complet. Notre équipe de six a construit un musée spatial à visiter en 3D, où chaque défi d'entreprise est une vraie pièce. J'ai donné vie à Bip, le robot guide et copilote IA.",
+    "Une nuit pour inventer et livrer un site complet. Notre équipe a construit un musée spatial à visiter en 3D, où chaque défi d'entreprise est une vraie salle. J'ai développé Bip, le robot guide et copilote IA.",
+  accent: '#8b5cf6',
   coverPlain: true,
-  cover: asset('jeu-casino.webp'),
+  cover: asset('casino.webp'),
+  teaser: asset('teaser.webm'),
   stack: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Tailwind', 'shadcn/ui', 'Ollama', 'Blender'],
   context: {
     role: 'Copilote IA et mascotte (défis 3 et 4)',
@@ -21,81 +22,74 @@ export const NUIT_INFO = {
   },
   next: 'zoby-zombs',
 
-  media: { teaser: asset('demo-musee.webm'), poster: asset('jeu-musee.webp') },
-
-  event: {
-    title: 'Coder du coucher au lever du soleil',
-    text: [
-      "La Nuit de l'Info est une compétition nationale. Chaque année en décembre, des équipes d'étudiants découvrent un sujet à la tombée de la nuit et ont jusqu'au matin pour rendre un site qui fonctionne.",
-      "En parallèle, des entreprises et des écoles proposent des défis. Chaque équipe choisit les siens et les intègre à son projet. Nous en avons relevé cinq, tous réunis dans un même univers : Bip et le Musée des Étoiles.",
-    ],
-    numbers: [
-      { value: 1, label: 'nuit' },
-      { value: 6, label: 'développeurs' },
-      { value: 5, label: 'défis relevés' },
-      { value: 90, label: 'commits' },
+  presentation: {
+    title: 'Une nuit, un sujet, un site à rendre.',
+    description:
+      "La Nuit de l'Info est une compétition nationale. Chaque année en décembre, des équipes d'étudiants découvrent un sujet à la tombée de la nuit et ont jusqu'au matin pour rendre un site qui fonctionne. En parallèle, des entreprises et des écoles proposent des défis à intégrer au projet.",
+    image: asset('musee.webp'),
+    highlights: [
+      'Un musée à visiter à la première personne, dans le navigateur',
+      'Cinq défis relevés, réunis dans un même univers',
+      'Bip et les objets exposés modélisés sous Blender',
     ],
   },
 
-  rooms: {
-    title: 'Un musée qui flotte dans l’espace',
-    text: "On s'y promène à la première personne, dans le navigateur. Des portails relient les salles, et chacune abrite un défi. Bip et les objets exposés ont été modélisés sous Blender ; les décors assemblent aussi des packs 3D existants.",
-    items: [
-      { src: asset('jeu-musee.webp'), title: 'Le Musée des Étoiles', note: 'Les objets du quotidien, d’aujourd’hui à 2046.' },
-      { src: asset('jeu-casino.webp'), title: 'Le Casino Chronos', note: 'Figé à 23:59:59, en plein jackpot.' },
-      { src: asset('jeu-surveillance.webp'), title: 'La salle de surveillance', note: 'L’entrée du Laser Game.' },
-    ],
-  },
+  team: { title: 'Six développeurs, une nuit.', members: MEGA_BYTES },
 
   casino: {
-    title: 'Un casino qui dit la vérité',
-    text: "On s'assoit devant une borne et la caméra plonge dans la machine : le jeu tourne vraiment, à l'intérieur de la scène 3D. Les jetons sont fictifs, et une IA explique les probabilités au lieu de les cacher.",
-    video: { src: asset('demo-jackpot.webm'), label: 'Une partie de Musée Jackpot, puis le Conseiller IA' },
+    title: 'Un casino qui dit la vérité.',
+    text: "Le défi de CGI. On s'assoit devant une borne et le jeu tourne vraiment, à l'intérieur de la scène 3D. Les jetons sont fictifs, et une IA explique les probabilités au lieu de les cacher.",
     games: [
-      { name: 'Black Hole Crash', text: 'Encaisser avant l’effondrement du trou noir.' },
-      { name: 'Course de l’IA', text: 'Deviner le cheval vainqueur.' },
-      { name: 'Roulette', text: 'Un croupier IA simule l’avenir de tes mises.' },
-      { name: 'Musée Jackpot', text: 'Trois rouleaux et un conseiller sans illusions.' },
-    ],
+      { id: 'course-agent', name: 'Course de l’IA', text: 'Six chevaux, six cotes. On choisit son champion et on suit la course en 3D jusqu’à la ligne d’arrivée.' },
+      { id: 'roulette', name: 'Roulette', text: 'On pose ses jetons sur le tapis et la roue tourne. Un croupier IA simule l’avenir de tes mises.' },
+      { id: 'trou-noir', name: 'Black Hole Crash', text: 'Le multiplicateur grimpe avec le trou noir. Il faut encaisser avant l’effondrement.' },
+      { id: 'machine-a-sous', name: 'Musée Jackpot', text: 'Trois rouleaux remplis d’objets du musée, et un conseiller sans illusions sur tes chances.' },
+    ].map((game) => ({ ...game, video: asset(`borne-${game.id}.webm`), poster: asset(`borne-${game.id}.webp`) })),
   },
 
-  bip: {
-    title: 'Ma part : Bip, le robot guide',
-    text: "Bip marche à côté du visiteur dans le jeu et le suit sur le reste du site. On lui parle avec la touche T : il cherche dans les fiches du musée, répond et propose une action, comme une téléportation.",
-    video: { src: asset('demo-copilote.webm'), label: 'Conversation avec Bip dans le jeu, puis téléportation au casino' },
-    note: 'Vidéo filmée sans le serveur IA de la nuit : Bip est ici en mode manuel, et il le dit.',
-    principles: [
-      { title: 'Il cite ses sources', text: 'Chaque réponse indique si elle s’appuie sur les fiches, en partie seulement, ou sur rien.' },
-      { title: 'Il refuse d’inventer', text: 'Question hors sujet ou tentative de piratage : il le dit et propose autre chose.' },
-      { title: 'Il marche sans IA', text: 'Si le modèle ne répond pas, un mode manuel prend le relais et l’annonce clairement.' },
-      { title: 'Il sait se taire', text: 'Un curseur règle ses interventions, un bouton le rend muet. Tout se fait au clavier.' },
-    ],
-    shots: [
-      { src: asset('site-defi3.webp'), caption: 'La page qui explique comment Bip fonctionne' },
-      { src: asset('site-defi4.webp'), caption: 'Les humeurs et les réglages de la mascotte' },
+  story: {
+    eyebrow: 'Ma part',
+    title: 'Bip, le robot guide.',
+    description: 'Deux défis en un seul personnage : le copilote responsable de l’École polytechnique de Sousse et la mascotte d’interface du CESI Arras.',
+    chapters: [
+      {
+        label: 'Le copilote',
+        title: 'Une IA qui répond, puis qui agit',
+        text: [
+          "On parle à Bip avec la touche T. Il cherche dans les fiches du musée, répond en citant ses sources et propose une action, comme une téléportation vers la bonne salle.",
+          "S'il ne sait pas, il le dit. S'il s'agit d'une tentative de piratage, il refuse. Et si le modèle ne répond plus, un mode manuel prend le relais et l'annonce.",
+        ],
+        video: { src: asset('bip.webm'), poster: asset('bip.webp'), caption: 'Bip refuse de donner une clé, puis téléporte au casino. Filmé en mode manuel, sans le modèle IA.' },
+      },
+      {
+        label: 'La mascotte',
+        title: 'Un compagnon qui sait se taire',
+        text: [
+          "Bip marche à côté du visiteur dans le jeu et le suit sur le reste du site, avec des humeurs qui changent selon la situation.",
+          "Un curseur règle la fréquence de ses interventions, un bouton le rend muet, et tout s'utilise au clavier.",
+        ],
+        image: { src: asset('site-defi4.webp'), caption: 'La page de la mascotte : ses humeurs et ses réglages.' },
+      },
     ],
   },
 
   challenges: {
-    title: 'Cinq défis, un seul site',
+    title: 'Cinq défis, un seul site.',
     items: [
-      { name: 'Casino Chronos', by: 'CGI', text: 'Quatre jeux de casino et une IA qui explique les probabilités.' },
-      { name: 'Laser Game', by: 'Laser Game Evolution', text: 'Un labyrinthe dans le noir, contre la montre et contre des bots.' },
-      { name: 'Copilote responsable', by: 'École polytechnique de Sousse', text: 'Une IA utile, transparente sur ses limites.', mine: true },
-      { name: 'Mascotte d’interface', by: 'CESI Arras', text: 'Un compagnon qui aide vraiment et sait se faire oublier.', mine: true },
-      { name: 'GreenSkill', by: 'IUT de Villetaneuse', text: 'Deux skills Claude qui repèrent et corrigent le code énergivore.' },
+      { name: 'Casino Chronos', by: 'CGI', text: 'Quatre jeux et une IA qui explique les probabilités.' },
+      { name: 'Laser Game', by: 'Laser Game Evolution', text: 'Un labyrinthe dans le noir, contre la montre et des bots.' },
+      { name: 'Copilote responsable', by: 'École polytechnique de Sousse', text: 'Une IA utile et transparente sur ses limites.', mine: true },
+      { name: 'Mascotte d’interface', by: 'CESI Arras', text: 'Un compagnon qui aide et sait se faire oublier.', mine: true },
+      { name: 'GreenSkill', by: 'IUT de Villetaneuse', text: 'Deux skills Claude contre le code énergivore.' },
     ],
   },
 
-  timeline: {
-    title: 'Ma nuit, heure par heure',
-    items: [
-      { time: '00:23', text: 'Premier copilote en ligne : streaming, étapes visibles et mode sans IA.' },
-      { time: '01:48', text: 'Bip naît. Copilote, mascotte et robot du jeu 3D deviennent un seul personnage.' },
-      { time: '03:18', text: 'Ses réglages pilotent aussi le robot dans le jeu.' },
-      { time: '05:08', text: 'Il devient plus discret, et plus drôle. Le jeu passe en plein écran.' },
-      { time: '06:39', text: 'Dernières corrections.' },
-      { time: '07:12', text: 'Dernier commit de l’équipe. On rend.' },
-    ],
-  },
+  gallery: [
+    { src: asset('musee.webp'), title: 'Le Musée des Étoiles', caption: 'Les objets du quotidien, d’aujourd’hui à 2046.' },
+    { src: asset('casino.webp'), title: 'Le Casino Chronos', caption: 'Figé à 23:59:59, en plein jackpot.' },
+    { src: asset('bandits.webp'), title: 'Les machines à sous', caption: 'Des joueurs figés dans le temps, autour des quatre bornes jouables.' },
+    { src: asset('bip-casino.webp'), title: 'Bip', caption: 'Le robot guide, modélisé sous Blender.' },
+    { src: asset('surveillance.webp'), title: 'La salle de surveillance', caption: 'L’entrée du Laser Game.' },
+    { src: asset('site-defi3.webp'), title: 'La page du copilote', caption: 'Le parcours d’une question, expliqué au visiteur.' },
+  ],
 }

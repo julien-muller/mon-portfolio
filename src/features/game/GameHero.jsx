@@ -7,13 +7,14 @@ import { LoopVideo } from '@/components/common/LoopVideo'
 import { BackLink } from '@/features/project/BackLink'
 import { VideoDialog } from '@/features/project/VideoDialog'
 
+/** La vidéo du jeu remplit tout l'écran à l'arrivée, dans les deux thèmes. */
 export function GameHero({ game }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
 
   return (
-    <header ref={ref} data-project={game.id} className="dark relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-background text-foreground pt-32 pb-14 sm:pb-20">
+    <header ref={ref} className="dark relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-background pt-32 pb-14 text-foreground sm:pb-20">
       <motion.div style={{ y }} className="absolute inset-0 -z-10">
         <LoopVideo src={game.media.teaser} poster={game.cover} label={`Extraits de ${game.title}`} className="h-full" />
       </motion.div>
@@ -32,7 +33,7 @@ export function GameHero({ game }) {
             <p className="mt-1 text-foreground/65">{game.stack.join(', ')}</p>
           </BlurFade>
           <BlurFade delay={0.45}>
-            <VideoDialog src={game.media.trailer} poster={game.cover} title={`Bande-annonce de ${game.title}`}>
+            <VideoDialog src={game.media.trailer} poster={game.cover} title={`Bande-annonce de ${game.title}`} sound>
               Voir la bande-annonce
             </VideoDialog>
           </BlurFade>

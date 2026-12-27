@@ -1,34 +1,35 @@
 import { NextProject } from '@/features/project/NextProject'
-import { ProjectFacts } from '@/features/project/ProjectFacts'
-import { ProjectHeading } from '@/features/project/ProjectHeading'
-import { ShotCarousel } from '@/features/project/ShotCarousel'
-import { Bip } from './Bip'
-import { Casino } from './Casino'
+import { ProjectGallery } from '@/features/project/ProjectGallery'
+import { ProjectHero } from '@/features/project/ProjectHero'
+import { ProjectIntro } from '@/features/project/ProjectIntro'
+import { ProjectMeta } from '@/features/project/ProjectMeta'
+import { ProjectStory } from '@/features/project/ProjectStory'
+import { CasinoGames } from './CasinoGames'
 import { Challenges } from './Challenges'
-import { Event } from './Event'
-import { NightHero } from './NightHero'
-import { Timeline } from './Timeline'
+import { Team } from './Team'
 
-/** Mise en page de la Nuit de l'Info : on traverse la nuit, du musée au dernier commit. */
+/** La mise en page commune, avec le casino filmé et la liste des défis en plus. */
 export function NuitInfoPage({ project, next }) {
+  const { presentation } = project
   return (
-    <>
-      <article>
-        <NightHero project={project} />
-        <Event event={project.event} />
-        <section className="overflow-hidden pb-24 sm:pb-36">
-          <div className="mx-auto w-full max-w-7xl px-6">
-            <ProjectHeading title={project.rooms.title}>{project.rooms.text}</ProjectHeading>
-            <ShotCarousel shots={project.rooms.items} aspect="aspect-[16/10]" />
-          </div>
-        </section>
-        <Casino casino={project.casino} />
-        <Bip bip={project.bip} />
-        <Challenges challenges={project.challenges} />
-        <Timeline timeline={project.timeline} />
-        <ProjectFacts project={project} />
-      </article>
+    <article>
+      <ProjectHero project={project} />
+      <ProjectMeta context={project.context} />
+      <ProjectIntro
+        project={project}
+        eyebrow="L’événement"
+        title={presentation.title}
+        text={presentation.description}
+        list={presentation.highlights}
+        image={presentation.image}
+        imageAlt="Le Musée des Étoiles vu du haut des escaliers"
+      />
+      <Team team={project.team} />
+      <CasinoGames casino={project.casino} />
+      <ProjectStory project={project} />
+      <Challenges challenges={project.challenges} />
+      <ProjectGallery items={project.gallery} />
       <NextProject project={next} />
-    </>
+    </article>
   )
 }

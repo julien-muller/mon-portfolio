@@ -11,7 +11,7 @@ function Row({ filled, ...props }) {
           className={
             filled
               ? 'mx-6 text-foreground'
-              : 'mx-6 text-transparent [-webkit-text-stroke:1.5px_var(--foreground)]'
+              : 'mx-6 text-background [paint-order:stroke_fill] [-webkit-text-stroke:3px_var(--foreground)]'
           }
         >
           {w}

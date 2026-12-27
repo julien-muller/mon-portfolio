@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 
+import { Badge } from '@/components/ui/badge'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { Meteors } from '@/components/ui/meteors'
 import { TextAnimate } from '@/components/ui/text-animate'
@@ -27,13 +28,13 @@ function Countdown() {
 
 export function KidslabHero({ project }) {
   return (
-    <header data-project={project.id} className="dark relative isolate overflow-hidden bg-[#070707] pt-28 pb-20 text-foreground sm:pt-36">
+    <header className="relative isolate overflow-hidden pt-28 pb-20 text-foreground sm:pt-36">
       <Meteors number={14} />
       <div className="mx-auto w-full max-w-7xl px-6">
         <BackLink />
         <div className="mt-8 grid items-center gap-x-6 gap-y-10 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <h1 className="font-display text-[clamp(4.5rem,15vw,12rem)] leading-[0.84] font-extrabold tracking-tighter text-primary">
+            <h1 className="font-display text-[clamp(4.5rem,15vw,12rem)] leading-[0.84] font-extrabold tracking-tighter text-amber-500 dark:text-amber-300">
               <TextAnimate as="span" by="character" animation="scaleUp" once className="block">
                 {project.title}
               </TextAnimate>
@@ -53,17 +54,20 @@ export function KidslabHero({ project }) {
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             transition={{ type: 'spring', stiffness: 90, damping: 11, delay: 0.25 }}
           >
-            <motion.img
+            <img
               src={project.media.bomb}
               alt="La bombe centrale de l’interface Kidslab"
-              animate={{ y: [0, -14, 0], rotate: [0, 1.5, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              className="mx-auto block w-full max-w-md [mask-image:radial-gradient(closest-side,black_88%,transparent)] lg:max-w-none"
+              className="mx-auto block w-full max-w-md [animation:float_5s_ease-in-out_infinite] lg:max-w-none"
             />
           </motion.div>
         </div>
         <BlurFade inView>
           <p className="mt-16 max-w-4xl text-xl leading-relaxed text-foreground/80 sm:text-2xl">{project.intro}</p>
+          <div className="mt-8 flex flex-wrap gap-1.5">
+            {project.stack.map((t) => (
+              <Badge key={t} variant="secondary">{t}</Badge>
+            ))}
+          </div>
         </BlurFade>
       </div>
     </header>

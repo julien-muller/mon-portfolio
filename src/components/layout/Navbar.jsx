@@ -14,7 +14,7 @@ const to = (id) => ({ pathname: '/', hash: `#${id}` })
 
 export function Navbar() {
   const { pathname } = useLocation()
-  const sectionActive = useActiveSection(IDS)
+  const [sectionActive, selectSection] = useActiveSection(IDS, pathname)
   const active = pathname.startsWith('/projets') ? 'projects' : pathname.startsWith('/rapports') ? 'reports' : sectionActive
 
   return (
@@ -36,19 +36,13 @@ export function Navbar() {
             <Link
               key={link.id}
               to={to(link.id)}
+              onClick={() => selectSection(link.id)}
               aria-current={active === link.id ? 'true' : undefined}
               className={cn(
-                'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
-                active === link.id ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300',
+                active === link.id ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {active === link.id && (
-                <motion.span
-                  layoutId="nav-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-muted"
-                  transition={{ type: 'spring', stiffness: 400, damping: 34 }}
-                />
-              )}
               {link.label}
             </Link>
           ))}
@@ -69,7 +63,7 @@ export function Navbar() {
                   <SheetClose
                     key={link.id}
                     nativeButton={false}
-                    render={<Link to={to(link.id)} />}
+                    render={<Link to={to(link.id)} onClick={() => selectSection(link.id)} />}
                     className={cn(
                       'rounded-xl px-4 py-3 text-lg font-medium transition-colors',
                       active === link.id ? 'bg-muted text-foreground' : 'text-muted-foreground',

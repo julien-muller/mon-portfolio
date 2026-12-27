@@ -69,10 +69,10 @@ export function Pointer(
       <AnimatePresence>
         {isActive && (
           <motion.div
-            className="pointer-events-none fixed z-50 transform-[translate(-50%,-50%)]"
+            className="pointer-events-none fixed top-0 left-0 z-50 will-change-transform"
             style={{
-              top: y,
-              left: x,
+              x,
+              y,
               ...style,
             }}
             initial={{

@@ -8,8 +8,8 @@ export { OTHER_PROJECTS, PROJECT_KINDS } from './others'
 
 /**
  * Projets avec une page dédiée, dans l'ordre d'affichage.
- * Chaque projet a : un fichier de contenu ici, une mise en page dans `features/<projet>` (voir pages/ProjectPage)
- * et une couleur dans index.css (`[data-project='<id>']`).
+ * Chaque projet a : un fichier de contenu ici, une mise en page (voir pages/ProjectPage)
+ * et une couleur discrète, `accent`, utilisée seulement pour les halos et les petits repères.
  */
 export const PROJECTS = [GOELAN, GOELAN_METRICS, NUIT_INFO, ZOBY_ZOMBS, KIDSLAB]
 

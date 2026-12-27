@@ -78,6 +78,11 @@ export function Globe({
     window.addEventListener("resize", onResize)
     onResize()
 
+    // Sans WebGL, cobe lève une erreur qui ferait tomber toute la page : on se passe du globe.
+    if (!document.createElement("canvas").getContext("webgl")) {
+      return () => window.removeEventListener("resize", onResize)
+    }
+
     const globe = createGlobe(canvasRef.current, {
       ...config,
       width: widthRef.current * 2,
@@ -90,7 +95,9 @@ export function Globe({
       },
     })
 
-    setTimeout(() => (canvasRef.current.style.opacity = "1"), 0)
+    setTimeout(() => {
+      if (canvasRef.current) canvasRef.current.style.opacity = "1"
+    }, 0)
     return () => {
       globe.destroy()
       window.removeEventListener("resize", onResize)

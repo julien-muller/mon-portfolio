@@ -1,6 +1,5 @@
-import { BlurFade } from '@/components/ui/blur-fade'
 import { NextProject } from '@/features/project/NextProject'
-import { ProjectFacts } from '@/features/project/ProjectFacts'
+import { ProjectMeta } from '@/features/project/ProjectMeta'
 import { ProjectHeading } from '@/features/project/ProjectHeading'
 import { ProjectShot } from '@/features/project/ProjectShot'
 import { KidslabHero } from './KidslabHero'
@@ -31,7 +30,7 @@ function Play({ play, url }) {
 function ControlRoom({ control, url }) {
   const [main, ...others] = control.shots
   return (
-    <section className="bg-(--project-tint) py-24 sm:py-36">
+    <section className="bg-muted/30 py-24 sm:py-36">
       <div className="mx-auto w-full max-w-7xl px-6">
         <ProjectHeading title={control.title}>{control.text}</ProjectHeading>
         <ProjectShot {...main} url={url} />
@@ -47,26 +46,15 @@ function ControlRoom({ control, url }) {
 
 /** Mise en page de Kidslab : on entre par la bombe, on joue, puis on passe derrière le décor. */
 export function KidslabPage({ project, next }) {
-  const { testimonial } = project
   return (
     <>
       <article>
         <KidslabHero project={project} />
-        <ProjectFacts project={project} />
+        <ProjectMeta context={project.context} />
         <Play play={project.play} url={project.url} />
         <Outcome outcome={project.outcome} />
         <SuitcaseLink link={project.link} />
         <ControlRoom control={project.control} url={project.url} />
-        <section className="py-24 sm:py-36">
-          <BlurFade inView className="mx-auto w-full max-w-5xl px-6">
-            <figure>
-              <blockquote className="font-display text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">« {testimonial.quote} »</blockquote>
-              <figcaption className="mt-8 text-lg text-muted-foreground">
-                <span className="font-medium text-foreground">{testimonial.author}</span>, {testimonial.role.toLowerCase()}
-              </figcaption>
-            </figure>
-          </BlurFade>
-        </section>
       </article>
       <NextProject project={next} />
     </>

@@ -12,7 +12,7 @@ export function Outcome({ outcome }) {
   const active = outcome.options[index]
 
   return (
-    <section data-project="kidslab" className="dark bg-[#2b2e36] py-24 text-foreground sm:py-36">
+    <section className="bg-muted/30 py-24 sm:py-36">
       <div className="mx-auto w-full max-w-7xl px-6">
         <ProjectHeading title={outcome.title} className="mb-10 sm:mb-12" />
         <div className="mb-10 flex flex-wrap items-center gap-x-10 gap-y-6">
@@ -25,16 +25,16 @@ export function Outcome({ outcome }) {
                 onClick={() => setIndex(i)}
                 className={cn(
                   'rounded-full px-6 py-3 text-lg font-semibold transition-all duration-300',
-                  i === index ? COLORS[option.id] : 'bg-white/10 text-white/80 hover:bg-white/20',
+                  i === index ? COLORS[option.id] : 'bg-muted text-muted-foreground hover:text-foreground',
                 )}
               >
                 {option.label}
               </button>
             ))}
           </div>
-          <p className="max-w-xl text-lg text-white/80">{active.text}</p>
+          <p className="max-w-xl text-lg text-muted-foreground">{active.text}</p>
         </div>
-        <div className="relative aspect-[1851/961] overflow-hidden rounded-2xl">
+        <div className="relative aspect-[1851/961] overflow-hidden rounded-2xl shadow-xl ring-1 ring-border">
           <AnimatePresence initial={false}>
             <motion.img
               key={active.id}

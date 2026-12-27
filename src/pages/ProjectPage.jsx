@@ -1,16 +1,15 @@
 import { Navigate, useParams } from 'react-router-dom'
 
 import { getProject } from '@/data/projects'
-import { GoelanPage } from '@/features/goelan/GoelanPage'
-import { MetricsPage } from '@/features/metrics/MetricsPage'
+import { StandardPage } from '@/features/project/StandardPage'
 import { KidslabPage } from '@/features/kidslab/KidslabPage'
 import { NuitInfoPage } from '@/features/nuit-info/NuitInfoPage'
 import { GamePage } from '@/features/game/GamePage'
 
-/** Une mise en page par projet. */
+/** Mise en page de chaque projet : la commune (StandardPage) ou une version adaptée. */
 const LAYOUTS = {
-  goelan: GoelanPage,
-  'goelan-metrics': MetricsPage,
+  goelan: StandardPage,
+  'goelan-metrics': StandardPage,
   'nuit-info': NuitInfoPage,
   'zoby-zombs': GamePage,
   kidslab: KidslabPage,

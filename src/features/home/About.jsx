@@ -4,14 +4,16 @@ import { Globe as GlobeIcon, Languages, MapPin, SquareTerminal } from 'lucide-re
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { Badge } from '@/components/ui/badge'
-const Globe = lazy(() => import('@/components/ui/globe').then((m) => ({ default: m.Globe })))
 import { MagicCard } from '@/components/ui/magic-card'
 import { Marquee } from '@/components/ui/marquee'
 import { NumberTicker } from '@/components/ui/number-ticker'
 import { TextReveal } from '@/components/ui/text-reveal'
 import { AnimatedSpan, Terminal, TypingAnimation } from '@/components/ui/terminal'
 import { useTheme } from '@/hooks/use-theme'
+import { SITE } from '@/data/site'
 import { INTERESTS, LANGUAGES, SOFT_SKILLS, STATS, TECHNOLOGIES } from '@/data/profile'
+
+const Globe = lazy(() => import('@/components/ui/globe').then((m) => ({ default: m.Globe })))
 
 function BentoCard({ className, delay = 0, children }) {
   return (
@@ -87,16 +89,20 @@ export function About() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
           <BentoCard className="md:col-span-4" delay={0.05}>
             <CardLabel icon={SquareTerminal}>Qui suis-je</CardLabel>
-            <div className="space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              <p>
-                Étudiant en Licence Pro Métiers de l'Informatique à l'UHA et alternant développeur
-                full-stack, je conçois des applications de l'API et la base de données jusqu'à
-                l'interface.
-              </p>
-              <p>
-                J'aime les projets où la rigueur et le soin du détail comptent autant l'un que l'autre :
-                de l'IA conversationnelle (RAG) au monitoring temps réel d'objets connectés.
-              </p>
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              {SITE.photo && (
+                <img src={SITE.photo} alt={`Portrait de ${SITE.name}`} loading="lazy" decoding="async" className="aspect-[4/5] w-40 shrink-0 rounded-2xl object-cover" />
+              )}
+              <div className="space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                <p>
+                  Étudiant en Licence Pro Métiers de l'Informatique à l'UHA 4.0, je suis développeur full-stack en
+                  alternance au NCU ÉLAN, à l'Université de Haute-Alsace.
+                </p>
+                <p>
+                  J'y travaille sur Goelan, un chatbot qui aide les lycéens à s'orienter, et sur la plateforme qui le
+                  supervise. J'aime suivre un projet de la base de données jusqu'à l'interface.
+                </p>
+              </div>
             </div>
             <div className="flex flex-wrap gap-2">
               {SOFT_SKILLS.map((s) => (

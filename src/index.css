@@ -41,34 +41,36 @@ body {
   }
 }
 
-/* Curseur Pointer (Magic UI) : le curseur natif est masqué, sauf dans les champs de saisie et le lecteur PDF */
-@media (hover: hover) and (pointer: fine) {
-  html.has-pointer,
-  html.has-pointer *:not(input, textarea, object) {
-    cursor: none !important;
-  }
-  html.has-pointer:has(input:hover, textarea:hover, object:hover) .site-pointer {
-    opacity: 0;
-  }
+/* Curseur Pointer (Magic UI) : `has-pointer` est retiré par SitePointer là où le curseur natif reprend la main */
+html.has-pointer,
+html.has-pointer * {
+  cursor: none !important;
 }
 
-/* Une couleur par projet : `data-project` sur <html> (page projet) ou sur un bloc (carte, lien) */
-[data-project='goelan'] { --primary: oklch(0.5 0.2 262); --primary-foreground: oklch(0.99 0 0); }
-[data-project='goelan-metrics'] { --primary: oklch(0.53 0.12 162); --primary-foreground: oklch(0.99 0 0); }
-[data-project='kidslab'] { --primary: oklch(0.58 0.13 68); --primary-foreground: oklch(0.99 0 0); }
-[data-project='zoby-zombs'] { --primary: oklch(0.56 0.22 27); --primary-foreground: oklch(0.99 0 0); }
-[data-project='nuit-info'] { --primary: oklch(0.52 0.23 293); --primary-foreground: oklch(0.99 0 0); }
-.dark[data-project='goelan'], .dark [data-project='goelan'] { --primary: oklch(0.74 0.13 255); --primary-foreground: oklch(0.18 0.04 262); }
-.dark[data-project='goelan-metrics'], .dark [data-project='goelan-metrics'] { --primary: oklch(0.79 0.16 162); --primary-foreground: oklch(0.18 0.04 162); }
-.dark[data-project='kidslab'], .dark [data-project='kidslab'] { --primary: oklch(0.85 0.16 86); --primary-foreground: oklch(0.2 0.04 86); }
-.dark[data-project='zoby-zombs'], .dark [data-project='zoby-zombs'] { --primary: oklch(0.65 0.22 27); --primary-foreground: oklch(0.99 0 0); }
-.dark[data-project='nuit-info'], .dark [data-project='nuit-info'] { --primary: oklch(0.75 0.16 300); --primary-foreground: oklch(0.18 0.05 293); }
-[data-project] {
-  --accent: var(--primary);
-  --accent-foreground: var(--primary-foreground);
-  --ring: color-mix(in oklch, var(--primary) 50%, transparent);
-  --project-tint: color-mix(in oklab, var(--primary) 10%, var(--background));
+/* Barres du lecteur vidéo (position et volume) */
+.player-range {
+  --fill: 0%;
+  height: 1.25rem;
+  appearance: none;
+  background: linear-gradient(to right, var(--primary) var(--fill), rgb(255 255 255 / 0.3) var(--fill)) center / 100% 4px no-repeat;
+  outline: none;
 }
+.player-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+}
+.player-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+}
+.player-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--primary); }
+.player-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--primary); }
 
 /* Changement de page : la nouvelle page se dévoile par le bas, l'ancienne recule */
 @keyframes page-out {
@@ -99,6 +101,18 @@ body {
 @keyframes blob-c {
   0%, 100% { transform: translate3d(-4%, 4%, 0) scale(1.05); }
   50% { transform: translate3d(5%, -6%, 0) scale(0.95); }
+}
+
+/* Mouvements en boucle : en CSS, donc hors du fil principal et en pause hors de l'écran */
+@keyframes float {
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+/* une longueur de vague (voir Intro) */
+@keyframes wave {
+  to { background-position-x: 1.6em; }
+}
+@keyframes hint {
+  50% { transform: translateY(5px); }
 }
 
 @layer base {

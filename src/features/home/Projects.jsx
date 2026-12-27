@@ -1,79 +1,122 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
-import { BrowserFrame } from '@/components/common/BrowserFrame'
 import { SectionHeading } from '@/components/common/SectionHeading'
+import { BlurFade } from '@/components/ui/blur-fade'
+import { Badge } from '@/components/ui/badge'
+import { MagicCard } from '@/components/ui/magic-card'
+import { BrowserFrame } from '@/components/common/BrowserFrame'
+import { OtherProjects } from './OtherProjects'
+import { INTERNSHIP } from '@/data/internship'
 import { PROJECTS } from '@/data/projects'
 import { cn } from '@/lib/utils'
-import { OtherProjects } from './OtherProjects'
 
-/** Capture dans une fenêtre de navigateur, ou image seule pour les projets de jeu. */
+const isInternship = ({ id }) => INTERNSHIP.projects.includes(id)
+
+const GROUPS = [
+  { title: 'En alternance au NCU ÉLAN', text: INTERNSHIP.short, projects: PROJECTS.filter(isInternship) },
+  {
+    title: 'En équipe et entre amis',
+    text: 'Une compétition nationale, un jeu fait à deux et un projet mené pendant ma formation à l’UHA 4.0.',
+    projects: PROJECTS.filter((project) => !isInternship(project)),
+  },
+]
+
+const COVER_MOTION = 'transition-transform duration-500 ease-out group-hover:scale-[1.025] group-hover:-rotate-[0.6deg]'
+
+/** Capture dans une fenêtre de navigateur, ou image seule pour les projets filmés. */
 function ProjectCover({ project }) {
   const image = (
-    <img src={project.cover} alt={`Aperçu de ${project.title}`} loading="lazy" decoding="async" className={cn('block w-full', project.coverPlain && 'aspect-[16/10] object-cover')} />
+    <img src={project.cover} alt={`Aperçu de ${project.title}`} loading="lazy" decoding="async" className="block w-full" />
   )
-  if (project.coverPlain) return <div className="overflow-hidden rounded-xl shadow-2xl ring-1 ring-foreground/10">{image}</div>
+  if (project.coverPlain) {
+    return <div className={cn('overflow-hidden rounded-xl shadow-xl ring-1 ring-foreground/10', COVER_MOTION)}>{image}</div>
+  }
   return (
-    <BrowserFrame url={project.url} className="shadow-2xl">
+    <BrowserFrame url={project.url ?? `${project.id}.uha.fr`} className={COVER_MOTION}>
       {image}
     </BrowserFrame>
   )
 }
 
-/** Grande carte à la couleur du projet. Sur grand écran, elles s'empilent : la suivante recouvre la précédente, qui recule. */
-function ProjectCard({ project }) {
-  const ref = useRef(null)
-  const reduced = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
-
+function ProjectCard({ project, index }) {
+  const flip = index % 2 === 1
   return (
-    <li ref={ref} className="lg:sticky lg:top-24">
-      <motion.div style={reduced ? undefined : { scale, transformOrigin: '50% 0%' }}>
+    <BlurFade inView offset={24} blur="10px" duration={0.7}>
+      <MagicCard
+        className="rounded-3xl"
+        gradientSize={420}
+        gradientFrom={project.accent}
+        gradientTo="#ff5a1f"
+        gradientColor="rgba(255,90,31,0.07)"
+      >
         <Link
           to={`/projets/${project.id}`}
           viewTransition
-          data-project={project.id}
-          className="group grid items-center gap-8 overflow-hidden rounded-[2rem] bg-(--project-tint) p-6 ring-1 ring-foreground/5 focus-visible:ring-4 focus-visible:ring-ring focus-visible:outline-none sm:p-10 lg:h-[min(44rem,calc(100svh-8rem))] lg:grid-cols-[1fr_1.75fr] lg:gap-14 lg:py-0 lg:pr-0 lg:pl-14"
+          className={cn('group grid gap-8 p-5 md:items-center md:p-8 lg:gap-12', flip ? 'md:grid-cols-[1fr_1.45fr]' : 'md:grid-cols-[1.45fr_1fr]')}
         >
-          <div className="flex flex-col items-start">
-            <p className="font-medium text-primary">{project.context.period}</p>
-            <h3 className="mt-3 font-display text-5xl leading-[0.92] font-extrabold tracking-tighter text-balance sm:text-6xl xl:text-7xl">{project.title}</h3>
-            <p className="mt-5 text-lg leading-relaxed text-foreground/80">{project.tagline}</p>
-            <p className="mt-4 text-muted-foreground">{project.stack.slice(0, 5).join(', ')}</p>
-            <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-[gap] duration-300 group-hover:gap-4">
-              Découvrir <ArrowUpRight className="size-5" />
-            </span>
-          </div>
-          <div className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.02] lg:-mr-[14%] lg:group-hover:-translate-x-6">
+          <div className={cn('relative', flip && 'md:order-2')}>
+            <div
+              aria-hidden
+              className="absolute -inset-4 -z-10 rounded-[2rem] opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
+              style={{ background: `radial-gradient(circle, ${project.accent}40, transparent 70%)` }}
+            />
             <ProjectCover project={project} />
           </div>
+
+          <div className="flex flex-col gap-5">
+            <div>
+              {project.logo && <img src={project.logo} alt="" className="mb-3 h-12 w-auto dark:brightness-125" />}
+              <p className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-primary">
+                <span className="font-display text-base">0{index + 1}</span>
+                <span className="h-px w-6 bg-primary" />
+                {project.context.period}
+              </p>
+              <h4 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{project.title}</h4>
+              <p className="mt-2 text-muted-foreground">{project.tagline}</p>
+            </div>
+            <p className="leading-relaxed text-muted-foreground">{project.summary}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {project.stack.slice(0, 6).map((t) => (
+                <Badge key={t} variant="outline">{t}</Badge>
+              ))}
+            </div>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              Découvrir le projet
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
         </Link>
-      </motion.div>
-    </li>
+      </MagicCard>
+    </BlurFade>
   )
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="w-full py-24 sm:py-32">
-      <div className="mx-auto w-full max-w-[96rem] px-4 sm:px-6">
+    <section id="projects" className="w-full bg-muted/30 py-24 sm:py-32">
+      <div className="mx-auto w-full max-w-7xl px-6">
         <SectionHeading
           eyebrow="Projets"
           title="Des projets concrets, de l'idée à la mise en production."
-          description="Réalisés en alternance, en équipe à l'Université de Haute-Alsace, ou pour le plaisir du défi."
-          className="mx-auto max-w-7xl sm:px-2 [&>*]:max-w-3xl"
+          description="Une sélection de réalisations menées en alternance et en équipe à l'Université de Haute-Alsace, et un défi personnel entre amis."
         />
-        <ul className="space-y-8 lg:space-y-16">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="space-y-20 sm:space-y-28">
+          {GROUPS.map(({ title, text, projects }) => (
+            <div key={title}>
+              <BlurFade inView className="mb-8 grid gap-x-12 gap-y-3 border-t border-border pt-8 lg:grid-cols-2">
+                <h3 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h3>
+                <p className="text-lg leading-relaxed text-muted-foreground">{text}</p>
+              </BlurFade>
+              <div className="space-y-8">
+                {projects.map((project) => (
+                  <ProjectCard key={project.id} project={project} index={PROJECTS.indexOf(project)} />
+                ))}
+              </div>
+            </div>
           ))}
-        </ul>
-        <div className="mx-auto max-w-7xl">
-          <OtherProjects />
         </div>
+        <OtherProjects />
       </div>
     </section>
   )
