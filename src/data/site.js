@@ -3,6 +3,7 @@ import { publicPath } from '@/lib/public-path'
 export const SITE = {
   name: 'Julien Muller',
   role: 'Développeur Full-Stack',
+  status: 'En recherche d’alternance · Master 2027',
   location: 'Mulhouse, France',
   email: 'mullerjulien995@gmail.com',
   phone: '07 67 31 69 21',

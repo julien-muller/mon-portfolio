@@ -64,7 +64,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="Contact"
           title="Travaillons ensemble."
-          description="Une opportunité, un projet, une question ? Écrivez-moi ou appelez-moi."
+          description="Je recherche une alternance pour un éventuel Master, à partir de septembre 2027. Écrivez-moi ou appelez-moi."
         />
         <div className="border-t border-border">
           {CONTACTS.map((contact, i) => (

@@ -153,7 +153,7 @@ export function Hero() {
           </span>
           <span className="flex items-center gap-1.5 text-sm font-medium text-foreground/90">
             <span className="size-1.5 rounded-full bg-emerald-500" />
-            Alternant · ouvert aux échanges
+            {SITE.status}
           </span>
         </motion.div>
 

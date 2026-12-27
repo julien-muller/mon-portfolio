@@ -76,6 +76,7 @@ const DockIcon = ({
   ...props
 }) => {
   const ref = useRef(null)
+  const padding = Math.max(6, size * 0.2)
   const defaultMouseX = useMotionValue(Infinity)
 
   const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val) => {
@@ -96,15 +97,14 @@ const DockIcon = ({
   return (
     <motion.div
       ref={ref}
-      style={{ width: scaleSize, height: scaleSize }}
+      style={{ width: scaleSize, height: scaleSize, padding }}
       className={cn(
         "flex aspect-square cursor-pointer items-center justify-center rounded-full",
         disableMagnification && "hover:bg-muted-foreground transition-colors",
         className
       )}
       {...props}>
-      {/* toute la pastille est cliquable, et la zone grandit avec elle */}
-      <div className="size-full">{children}</div>
+      <div>{children}</div>
     </motion.div>
   );
 }

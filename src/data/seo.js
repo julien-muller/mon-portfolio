@@ -10,7 +10,7 @@ export const PAGES = [
     path: '/',
     title: `${SITE.name} — ${SITE.role} à Mulhouse`,
     description:
-      'Portfolio de Julien Muller, développeur full-stack en alternance à Mulhouse : React, Python, FastAPI, IA et temps réel.',
+      'Portfolio de Julien Muller, développeur full-stack à Mulhouse (React, Python, FastAPI, IA), en recherche d’alternance pour un Master en 2027.',
   },
   ...PROJECTS.map((project) => ({
     path: `/projets/${project.id}`,

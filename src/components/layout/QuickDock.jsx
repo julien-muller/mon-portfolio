@@ -40,7 +40,7 @@ export function QuickDock() {
           >
             <Dock className="mt-0 bg-background/80 shadow-lg" iconSize={38} iconMagnification={56}>
               {ITEMS.map(({ label, icon: Icon, href, download, onClick }) => (
-                <DockIcon key={label} className="bg-muted/60 transition-colors hover:bg-primary hover:text-primary-foreground">
+                <DockIcon key={label} className="relative bg-muted/60 transition-colors hover:bg-primary hover:text-primary-foreground">
                   <Tooltip>
                     <TooltipTrigger
                       render={
@@ -50,7 +50,8 @@ export function QuickDock() {
                           <button type="button" onClick={onClick} aria-label={label} />
                         )
                       }
-                      className="flex size-full items-center justify-center"
+                      // `after` : toute la pastille est cliquable, sans changer son apparence
+                      className="flex size-full items-center justify-center after:absolute after:inset-0 after:rounded-full"
                     >
                       <Icon className="size-1/2" />
                     </TooltipTrigger>

@@ -97,6 +97,9 @@ export function About() {
                 J'y travaille sur Goelan, un chatbot qui aide les lycéens à s'orienter, et sur la plateforme qui le
                 supervise. J'aime suivre un projet de la base de données jusqu'à l'interface.
               </p>
+              <p className="text-foreground">
+                Je recherche une alternance pour un éventuel Master, à partir de septembre 2027.
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
               {SOFT_SKILLS.map((s) => (
@@ -136,7 +139,7 @@ export function About() {
               <AnimatedSpan>React · TypeScript · Python · FastAPI</AnimatedSpan>
               <AnimatedSpan>PostgreSQL · MySQL · Docker · MQTT</AnimatedSpan>
               <TypingAnimation>&gt; echo $STATUS</TypingAnimation>
-              <AnimatedSpan className="text-emerald-500">alternant · ouvert aux échanges ✓</AnimatedSpan>
+              <AnimatedSpan className="text-emerald-500">cherche alternance · master 2027 ✓</AnimatedSpan>
             </Terminal>
           </BlurFade>
 
