@@ -7,7 +7,7 @@ export const GOELAN_METRICS = {
   summary:
     "Plateforme de pilotage conçue en binôme avec Maxime Gangneux, notre premier chantier : supervision de l'activité du chatbot, exécution de scripts suivie en temps réel et évaluation objective de la qualité des réponses.",
   accent: '#10b981',
-  logo: '/logos/goelan.webp',
+  logo: '/logos/goelan-metrics.webp',
   url: 'metrics · goelan',
   cover: asset('dashboard.webp'),
   video: null,

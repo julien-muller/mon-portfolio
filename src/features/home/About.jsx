@@ -10,7 +10,6 @@ import { NumberTicker } from '@/components/ui/number-ticker'
 import { TextReveal } from '@/components/ui/text-reveal'
 import { AnimatedSpan, Terminal, TypingAnimation } from '@/components/ui/terminal'
 import { useTheme } from '@/hooks/use-theme'
-import { SITE } from '@/data/site'
 import { INTERESTS, LANGUAGES, SOFT_SKILLS, STATS, TECHNOLOGIES } from '@/data/profile'
 
 const Globe = lazy(() => import('@/components/ui/globe').then((m) => ({ default: m.Globe })))
@@ -89,20 +88,15 @@ export function About() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
           <BentoCard className="md:col-span-4" delay={0.05}>
             <CardLabel icon={SquareTerminal}>Qui suis-je</CardLabel>
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              {SITE.photo && (
-                <img src={SITE.photo} alt={`Portrait de ${SITE.name}`} loading="lazy" decoding="async" className="aspect-[4/5] w-40 shrink-0 rounded-2xl object-cover" />
-              )}
-              <div className="space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                <p>
-                  Étudiant en Licence Pro Métiers de l'Informatique à l'UHA 4.0, je suis développeur full-stack en
-                  alternance au NCU ÉLAN, à l'Université de Haute-Alsace.
-                </p>
-                <p>
-                  J'y travaille sur Goelan, un chatbot qui aide les lycéens à s'orienter, et sur la plateforme qui le
-                  supervise. J'aime suivre un projet de la base de données jusqu'à l'interface.
-                </p>
-              </div>
+            <div className="space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p>
+                Étudiant en Licence Pro Métiers de l'Informatique à l'UHA 4.0, je suis développeur full-stack en
+                alternance au NCU ÉLAN, à l'Université de Haute-Alsace.
+              </p>
+              <p>
+                J'y travaille sur Goelan, un chatbot qui aide les lycéens à s'orienter, et sur la plateforme qui le
+                supervise. J'aime suivre un projet de la base de données jusqu'à l'interface.
+              </p>
             </div>
             <div className="flex flex-wrap gap-2">
               {SOFT_SKILLS.map((s) => (
@@ -113,7 +107,7 @@ export function About() {
 
           <BentoCard className="md:col-span-2" delay={0.1}>
             <CardLabel icon={MapPin}>Basé à</CardLabel>
-            <div className="relative -mx-6 -mb-6 h-44 overflow-hidden">
+            <div className="relative -mx-6 -mb-6 min-h-44 flex-1 overflow-hidden">
               <Suspense fallback={null}>
                 <Globe config={globeConfig} className="top-2 max-w-none" />
               </Suspense>

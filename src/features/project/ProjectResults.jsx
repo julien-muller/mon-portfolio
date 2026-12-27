@@ -1,6 +1,9 @@
+import { ArrowUpRight } from 'lucide-react'
+
 import { SectionHeading } from '@/components/common/SectionHeading'
 import { CheckList } from '@/components/common/CheckList'
 import { BlurFade } from '@/components/ui/blur-fade'
+import { Button } from '@/components/ui/button'
 import { MagicCard } from '@/components/ui/magic-card'
 
 export function ProjectResults({ project }) {
@@ -24,6 +27,18 @@ export function ProjectResults({ project }) {
         </div>
 
         <CheckList items={results.features} columns />
+
+        {project.live && (
+          <Button
+            variant="outline"
+            className="group mt-12 h-11 rounded-full px-5"
+            nativeButton={false}
+            render={<a href={project.live} target="_blank" rel="noreferrer" />}
+          >
+            Tester {project.title}
+            <ArrowUpRight className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Button>
+        )}
       </div>
     </section>
   )

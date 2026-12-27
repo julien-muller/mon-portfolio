@@ -2,6 +2,14 @@
 export const JULIEN = { name: 'Julien Muller', initials: 'JM', url: 'https://github.com/julien-muller' }
 export const MAXIME = { name: 'Maxime Gangneux', initials: 'MG', url: 'https://github.com/Maxime-Gangneux' }
 
+/** Mon enseignant référent, qui pilote aussi la partie scientifique de GOELAN. */
+export const HADI = {
+  name: 'Ali El Hadi Ismail Fawaz',
+  initials: 'AF',
+  url: 'https://ai-fawaz.fr',
+  note: 'Mon enseignant référent, responsable scientifique de GOELAN',
+}
+
 /** Équipe Les Mega Bytes, dans l'ordre de la salle des remerciements du jeu. */
 export const MEGA_BYTES = [
   { ...MAXIME, note: 'UHA 4.0.3' },

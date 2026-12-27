@@ -3,11 +3,12 @@ export const SITE = {
   role: 'Développeur Full-Stack',
   location: 'Mulhouse, France',
   email: 'mullerjulien995@gmail.com',
+  phone: '07 67 31 69 21',
   github: 'https://github.com/julien-muller',
   // `null` : le lien ou l'image n'est pas affiché. À remplir dès que c'est prêt.
   linkedin: null, // ex. 'https://www.linkedin.com/in/…'
   cv: null, // ex. '/cv.pdf', à déposer dans public/
-  photo: null, // ex. '/photo.webp', portrait à déposer dans public/
+  photo: '/photo.webp',
 }
 
 export const NAV_LINKS = [

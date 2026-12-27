@@ -10,6 +10,7 @@ import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { AnimatedShinyText } from '@/components/ui/animated-shiny-text'
 import { Button } from '@/components/ui/button'
 import { SITE } from '@/data/site'
+import { HeroPortrait } from './HeroPortrait'
 
 const NAME_SIZE = 'block text-[15vw] sm:text-[11vw] lg:text-[8.5vw] font-bold tracking-tight'
 
@@ -64,43 +65,46 @@ export function Hero() {
           </Link>
         </motion.div>
 
-        <h1 className="font-display relative leading-[0.92] text-foreground">
-          <span className="sr-only">{SITE.name}</span>
-          <span aria-hidden>
-            <TextAnimate as="span" by="character" variants={LETTER} duration={0.45} once delay={START} className={`${NAME_SIZE} overflow-hidden pb-[0.06em]`}>
-              Muller
-            </TextAnimate>
-            <span className="relative inline-block">
-              <TextAnimate
-                as="span"
-                by="character"
-                variants={LETTER}
-                duration={0.45}
-                once
-                delay={START + 0.2}
-                className={`${NAME_SIZE} overflow-hidden pb-[0.06em] text-background [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--foreground)] sm:[-webkit-text-stroke:5px_var(--foreground)]`}
-              >
-                Julien
+        <div className="flex flex-col items-center gap-6 lg:flex-row lg:gap-14">
+          <h1 className="font-display relative leading-[0.92] text-foreground">
+            <span className="sr-only">{SITE.name}</span>
+            <span aria-hidden>
+              <TextAnimate as="span" by="character" variants={LETTER} duration={0.45} once delay={START} className={`${NAME_SIZE} overflow-hidden pb-[0.06em]`}>
+                Muller
               </TextAnimate>
-              <motion.svg
-                viewBox="0 0 400 24"
-                preserveAspectRatio="none"
-                className="absolute -bottom-1 left-0 h-[0.09em] w-full text-primary sm:-bottom-2"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 1.1, delay: START + 0.95, ease: [0.65, 0, 0.35, 1] }}
-              >
-                <motion.path
-                  d="M2 18 C 100 8, 300 8, 398 16"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              </motion.svg>
+              <span className="relative inline-block">
+                <TextAnimate
+                  as="span"
+                  by="character"
+                  variants={LETTER}
+                  duration={0.45}
+                  once
+                  delay={START + 0.2}
+                  className={`${NAME_SIZE} overflow-hidden pb-[0.06em] text-background [paint-order:stroke_fill] [-webkit-text-stroke:4px_var(--foreground)] sm:[-webkit-text-stroke:5px_var(--foreground)]`}
+                >
+                  Julien
+                </TextAnimate>
+                <motion.svg
+                  viewBox="0 0 400 24"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1 left-0 h-[0.09em] w-full text-primary sm:-bottom-2"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 1.1, delay: START + 0.95, ease: [0.65, 0, 0.35, 1] }}
+                >
+                  <motion.path
+                    d="M2 18 C 100 8, 300 8, 398 16"
+                    stroke="currentColor"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                </motion.svg>
+              </span>
             </span>
-          </span>
-        </h1>
+          </h1>
+          {SITE.photo && <HeroPortrait delay={START + 0.35} />}
+        </div>
 
         <div className="mt-8 min-h-[3.5rem] max-w-xl text-balance text-base text-muted-foreground sm:min-h-[4rem] sm:text-lg">
           <TypingAnimation as="p" duration={16} delay={(START + 0.8) * 1000} className="font-normal leading-relaxed">

@@ -9,6 +9,7 @@ export const GOELAN = {
   accent: '#2563eb',
   logo: '/logos/goelan.webp',
   url: 'goelan.uha.fr',
+  live: 'https://goelan.uha.fr',
   cover: asset('home.webp'),
   video: asset('demo-chat.webm'),
   stack: ['React', 'Python', 'FastAPI', 'LangChain', 'Mistral AI', 'Qdrant', 'MySQL', 'WebSocket', 'Docker'],

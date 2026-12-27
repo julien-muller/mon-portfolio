@@ -1,10 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
 
-/** Carte d'un membre de l'équipe, avec son GitHub. `work` : ce qu'il a fait, si on veut le préciser. */
+/** Carte d'un membre de l'équipe, avec un lien vers son GitHub ou son site. `work` : ce qu'il a fait, si on veut le préciser. */
 export function TeamMember({ name, initials, url, note, work }) {
   return (
     <div className="border-t border-border pt-6">
-      <a href={url} target="_blank" rel="noreferrer" aria-label={`GitHub de ${name}`} className="group flex items-center gap-4">
+      <a href={url} target="_blank" rel="noreferrer" aria-label={`Page de ${name}`} className="group flex items-center gap-4">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-foreground font-display font-bold text-background transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
           {initials}
         </span>

@@ -29,8 +29,7 @@ Le contenu (projets, parcours, compétences) vit dans `src/data/` : aucun texte 
 
 ## À compléter
 
-- `src/data/site.js` : `linkedin`, `cv` et `photo`. Tant qu'ils valent `null`, le site ne les affiche pas.
-- `VITE_CONTACT_ENDPOINT` (voir `.env.example`) : service qui reçoit les messages du formulaire.
+- `src/data/site.js` : `linkedin` et `cv`. Tant qu'ils valent `null`, le site ne les affiche pas.
 
 ## Composants
 
